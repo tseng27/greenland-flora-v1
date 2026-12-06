@@ -82,8 +82,8 @@
     .card-img .photo { object-fit: contain; padding: 14px; background: #fff; }
     .card .card-img.photo-bg { background: #fff; }
     .hero-photo {
-      position: absolute; top: 0; bottom: 0; right: 0; left: 38%; width: 62%; height: 100%;
-      object-fit: cover; object-position: 80% 100%;
+      position: absolute; top: 0; bottom: 0; right: 0; left: 48%; width: 52%; height: 100%;
+      object-fit: contain; object-position: right bottom;
       z-index: 1; pointer-events: none;
     }
     .brand-name { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.15rem; letter-spacing: .05em; }
@@ -229,6 +229,7 @@
       .story-grid { grid-template-columns: 1fr; gap: 32px; }
       .values { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-photo { left: 30%; width: 70%; opacity: .35; }
     }
     @media (max-width: 760px) {
       .menu-btn { display: block; }
@@ -311,7 +312,7 @@
           <path d="M0 846 Q720 816 1440 846 L1440 862 Q720 832 0 862Z"/>
         </g>
       </svg>
-      <!-- 舊官網主視覺的鳳梨去背圖，疊在 SVG 風景上（images/hero-pineapple.png） -->
+      <!-- 舊官網主視覺的鳳梨去背圖（一碗切塊鳳梨），疊在 SVG 風景右下角（images/hero-pineapple.png） -->
       <img class="hero-photo" src="images/hero-pineapple.png" alt="" onerror="this.remove()">
       <div class="container hero-content">
         <span class="hero-tag">📍 屏東縣高樹鄉・大武山與隘寮溪畔</span>
