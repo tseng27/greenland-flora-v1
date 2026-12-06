@@ -343,6 +343,9 @@
       color: var(--muted); background: rgba(255, 255, 255, .6); font-size: .85rem; letter-spacing: .08em; line-height: 1.8;
     }
     .cert p { margin-bottom: 32px; }
+    .assure { border-top: 0 !important; padding-top: 8px !important; margin-top: 40px !important; }
+    .assure .lead.assure-close { margin-top: 48px; }
+    .assure .cert-note { margin-top: 16px; }
     .cert-note { margin-top: 48px; color: var(--muted); font-size: .95rem; font-weight: 300; letter-spacing: .06em; }
 
     /* =========================================================
@@ -833,31 +836,7 @@
           <p data-i18n="qual.sub" class="sub reveal" style="--d:.2s">從土壤、灌溉水到包裝廠，用公開的檢驗與認證，讓每一顆鳳梨都能安心入口。</p>
         </div>
         <p data-i18n="qual.lead" class="lead reveal">綠地誠心嚴選、品質把關，確保合作農友了解土壤養分、肥料使用、病蟲害管理等種植知識，檢驗灌溉水源及土壤重金屬，以最好的種植環境，才能通過TGAP產銷履歷認證、ISO22000:2005認證、達到農藥零檢出的最佳品質。</p>
-        <div class="cert-grid">
-          <article class="cert reveal">
-            <div class="cert-mark">426<small data-i18n="qual.c1.u">項零檢出</small></div>
-            <h3 data-i18n="qual.c1.h">426 項農藥零檢出</h3>
-            <p data-i18n="qual.c1.p">農產品送驗 426 項農藥定量分析，結果零檢出。</p>
-            <!-- 放檢驗報告：把下面 div 換成 <img src="images/report-426.webp" alt="426 項農藥檢驗報告" loading="lazy"> -->
-            <div class="doc-slot"><span data-i18n="qual.c1.doc">檢驗報告圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-          <article class="cert reveal" style="--d:.12s">
-            <div class="cert-mark">TGAP</div>
-            <h3 data-i18n="qual.c2.h">TGAP 產銷履歷</h3>
-            <p data-i18n="qual.c2.p">記錄種植、施肥、採收等流程，鳳梨果品通過產銷履歷驗證。</p>
-            <div class="doc-slot"><span data-i18n="qual.c2.doc">產銷履歷證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-          <article class="cert reveal" style="--d:.24s">
-            <div class="cert-mark">ISO<small>22000</small></div>
-            <h3 data-i18n="qual.c3.h">ISO22000:2005 包裝廠</h3>
-            <p data-i18n="qual.c3.p">包裝廠通過 ISO22000:2005 食品安全管理系統認證。</p>
-            <div class="doc-slot"><span data-i18n="qual.c3.doc">ISO22000 證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-        </div>
-        <p data-i18n="qual.note" class="cert-note reveal">綠地鳳梨保證符合時令，種植過程不用生長激素，副產品加工過程不添加人工化學香料。</p>
         <div class="assure">
-          <h3 data-i18n="assure.h">品質保證</h3>
-          <p data-i18n="assure.lead" class="lead">綠地生產合作社，誠心嚴選品質把關，提供農民最好的種植環境及銷售通路，並給消費者最佳產品品質。綠地生產，即是安心信賴的保證。</p>
           <ul class="badges">
           <li class="reveal" style="--d:.0s"><img src="images/badge-1.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.1">包裝廠ISO22000認證</span></li>
           <li class="reveal" style="--d:.1s"><img src="images/badge-2.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.2">農產品檢驗報告 – 426項農藥定量分析零檢出</span></li>
@@ -865,6 +844,8 @@
           <li class="reveal" style="--d:.3s"><img src="images/badge-4.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.4">農產品灌溉水 – 重金屬報告</span></li>
           <li class="reveal" style="--d:.4s"><img src="images/badge-5.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.5">鳳梨果品產銷履歷認證</span></li>
           </ul>
+          <p data-i18n="assure.lead" class="lead assure-close reveal">綠地生產合作社，誠心嚴選品質把關，提供農民最好的種植環境及銷售通路，並給消費者最佳產品品質。綠地生產，即是安心信賴的保證。</p>
+          <p data-i18n="qual.note" class="cert-note reveal">綠地鳳梨保證符合時令，種植過程不用生長激素，副產品加工過程不添加人工化學香料。</p>
         </div>
       </div>
     </section>
