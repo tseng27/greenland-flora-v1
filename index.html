@@ -233,15 +233,21 @@
     .hero-slide img:not([src]) { visibility: hidden; }
     .hero-slide.is-active img { animation: kenburns-a 8s linear forwards; }
     .hero-slide:nth-child(1) img { object-position: 50% 42%; }
-    .hero-slide:nth-child(2) img { object-position: 50% 72%; }
-    .hero-slide:nth-child(3) img { object-position: 62% 40%; }
-    .hero-slide:nth-child(4) img { object-position: 78% 42%; }
-    .hero-slide:nth-child(2).is-active img { animation-name: kenburns-b; }
-    .hero-slide:nth-child(3).is-active img { animation-name: kenburns-c; }
-    .hero-slide:nth-child(4).is-active img { animation-name: kenburns-d; }
+    .hero-slide:nth-child(2) img { object-position: 62% 36%; }
+    .hero-slide:nth-child(3) img { object-position: 50% 72%; }
+    .hero-slide:nth-child(4) img { object-position: 62% 40%; }
+    .hero-slide:nth-child(5) img { object-position: 78% 42%; }
+    .hero-slide:nth-child(2).is-active img { animation-name: kenburns-boss; }
+    .hero-slide:nth-child(3).is-active img { animation-name: kenburns-b; }
+    .hero-slide:nth-child(4).is-active img { animation-name: kenburns-c; }
+    .hero-slide:nth-child(5).is-active img { animation-name: kenburns-d; }
     @keyframes kenburns-a {
       from { transform: scale(1.04) translate3d(0, 0, 0); }
       to   { transform: scale(1.14) translate3d(-1.6%, -1.2%, 0); }
+    }
+    @keyframes kenburns-boss {
+      from { transform: scale(1.04) translate3d(0, 0, 0); }
+      to   { transform: scale(1.12) translate3d(.6%, .5%, 0); }
     }
     @keyframes kenburns-b {
       from { transform: scale(1.05) translate3d(0, 0, 0); }
@@ -873,13 +879,16 @@
             <img src="images/hero-slide-field.webp" alt="大武山下高樹鄉的金鑽鳳梨田，晨光灑在一行行植株上" data-i18n-alt="hero.alt1" width="1920" height="1584" fetchpriority="high" decoding="async">
           </div>
           <div class="hero-slide" aria-hidden="true">
-            <img data-src="images/hero-slide-fruit.webp" alt="晴空下已經結果的金鑽鳳梨，一株株在田裡等待採收" data-i18n-alt="hero.alt2" width="1920" height="1275" decoding="async">
+            <img data-src="images/hero-slide-boss.webp" alt="綠地花漾負責人戴著深藍帽、穿萊姆綠襯衫，在霧氣中的鳳梨田裡採收，身旁有藍色採收袋" data-i18n-alt="hero.alt2" width="1920" height="1331" decoding="async">
           </div>
           <div class="hero-slide" aria-hidden="true">
-            <img data-src="images/hero-slide-harvest.webp" alt="農友戴著斗笠，在大武山下的鳳梨田裡採收" data-i18n-alt="hero.alt3" width="1920" height="1439" decoding="async">
+            <img data-src="images/hero-slide-fruit.webp" alt="晴空下已經結果的金鑽鳳梨，一株株在田裡等待採收" data-i18n-alt="hero.alt3" width="1920" height="1275" decoding="async">
           </div>
           <div class="hero-slide" aria-hidden="true">
-            <img data-src="images/hero-slide-carry.webp" alt="農友在田間抱著剛採收的金鑽鳳梨" data-i18n-alt="hero.alt4" width="1920" height="1370" decoding="async">
+            <img data-src="images/hero-slide-harvest.webp" alt="農友戴著斗笠，在大武山下的鳳梨田裡採收" data-i18n-alt="hero.alt4" width="1920" height="1439" decoding="async">
+          </div>
+          <div class="hero-slide" aria-hidden="true">
+            <img data-src="images/hero-slide-carry.webp" alt="農友在田間抱著剛採收的金鑽鳳梨" data-i18n-alt="hero.alt5" width="1920" height="1370" decoding="async">
           </div>
         </div>
       </div>
@@ -896,9 +905,10 @@
       </div>
       <div class="hero-progress reveal" style="--d:.6s" role="group" aria-label="主視覺照片" data-i18n-aria-label="hero.slides">
         <button type="button" aria-label="大武山下的鳳梨田" data-i18n-aria-label="hero.dot1" aria-current="true"></button>
-        <button type="button" aria-label="田裡結果的金鑽鳳梨" data-i18n-aria-label="hero.dot2"></button>
-        <button type="button" aria-label="田間採收" data-i18n-aria-label="hero.dot3"></button>
-        <button type="button" aria-label="抱著剛採收的鳳梨" data-i18n-aria-label="hero.dot4"></button>
+        <button type="button" aria-label="負責人在田間採收" data-i18n-aria-label="hero.dot2"></button>
+        <button type="button" aria-label="田裡結果的金鑽鳳梨" data-i18n-aria-label="hero.dot3"></button>
+        <button type="button" aria-label="田間採收" data-i18n-aria-label="hero.dot4"></button>
+        <button type="button" aria-label="抱著剛採收的鳳梨" data-i18n-aria-label="hero.dot5"></button>
       </div>
       <a class="scroll-cue" href="#stats" aria-label="往下捲動" data-i18n-aria-label="hero.cue">SCROLL</a>
     </section>
@@ -1474,14 +1484,16 @@
   "hero.place": "屏東県高樹郷・大武山と隘寮渓のほとり",
   "hero.alt": "緑色のエプロンを着た緑地協同組合の農家が、金鑽パイナップルを両手で抱えている",
   "hero.alt1": "大武山のふもとの高樹郷にある金鑽パイナップル畑。朝の光が列をなす株に差し込んでいる",
-  "hero.alt2": "青空の下、実った金鑽パイナップルが畑で収穫を待っている",
-  "hero.alt3": "笠をかぶった農家が、大武山のふもとの畑でパイナップルを収穫している",
-  "hero.alt4": "農家が畑で摘みたての金鑽パイナップルを抱えている",
+  "hero.alt2": "緑地花漾の代表者が紺の帽子とライムグリーンのシャツを着て、霧のかかったパイナップル畑で収穫している。そばには青い収穫袋がある",
+  "hero.alt3": "青空の下、実った金鑽パイナップルが畑で収穫を待っている",
+  "hero.alt4": "笠をかぶった農家が、大武山のふもとの畑でパイナップルを収穫している",
+  "hero.alt5": "農家が畑で摘みたての金鑽パイナップルを抱えている",
   "hero.slides": "メインビジュアルの写真",
   "hero.dot1": "大武山のふもとのパイナップル畑",
-  "hero.dot2": "畑で実った金鑽パイナップル",
-  "hero.dot3": "畑での収穫",
-  "hero.dot4": "摘みたてのパイナップルを抱える農家",
+  "hero.dot2": "代表者の収穫",
+  "hero.dot3": "畑で実った金鑽パイナップル",
+  "hero.dot4": "畑での収穫",
+  "hero.dot5": "摘みたてのパイナップルを抱える農家",
   "hero.cue": "下へスクロール",
   "stats.aria": "主な実績",
   "stats.1.unit": "+ ヘクタール",
@@ -1819,14 +1831,16 @@
   "hero.place": "Gaoshu Township, Pingtung・beside Dawushan and the Ailiao River",
   "hero.alt": "A Greenland cooperative farmer in a green apron holds a diamond pineapple",
   "hero.alt1": "Golden pineapple fields at the foot of Dawushan in Gaoshu, with morning light across the rows",
-  "hero.alt2": "Ripened diamond pineapples standing in the field under a clear sky, waiting to be harvested",
-  "hero.alt3": "A farmer in a bamboo hat harvests pineapples in the fields beneath Dawushan",
-  "hero.alt4": "A cooperative farmer carries freshly harvested diamond pineapples in the field",
+  "hero.alt2": "The GreenLand Flora director, in a navy cap and lime-green shirt, harvests pineapples in a misty field, with a blue picking bag beside him",
+  "hero.alt3": "Ripened diamond pineapples standing in the field under a clear sky, waiting to be harvested",
+  "hero.alt4": "A farmer in a bamboo hat harvests pineapples in the fields beneath Dawushan",
+  "hero.alt5": "A cooperative farmer carries freshly harvested diamond pineapples in the field",
   "hero.slides": "Hero photographs",
   "hero.dot1": "Pineapple fields at the foot of Dawushan",
-  "hero.dot2": "Ripened diamond pineapples in the field",
-  "hero.dot3": "Harvest in the field",
-  "hero.dot4": "A farmer carrying freshly picked pineapples",
+  "hero.dot2": "The director harvesting",
+  "hero.dot3": "Ripened diamond pineapples in the field",
+  "hero.dot4": "Harvest in the field",
+  "hero.dot5": "A farmer carrying freshly picked pineapples",
   "hero.cue": "Scroll down",
   "stats.aria": "Key figures",
   "stats.1.unit": "+ ha",
