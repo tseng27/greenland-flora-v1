@@ -300,6 +300,9 @@
     .js .steps li .no, .js .steps li h3 { opacity: 0; transform: translateY(12px); transition: opacity .8s var(--ease), transform .8s var(--ease), color .4s var(--ease); transition-delay: calc(var(--i) * .45s + .4s); }
     .js .steps li h3 { transition-delay: calc(var(--i) * .45s + .5s), calc(var(--i) * .45s + .5s), 0s; }
     .js .steps.in li .no, .js .steps.in li h3 { opacity: 1; transform: none; }
+    .js .steps li .ic { opacity: 0; transform: translateY(14px) scale(.85); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i) * .45s + .3s); }
+    .js .steps.in li .ic { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .steps li .ic { opacity: 1; transform: none; transition: none; } }
     /* 最後一站「正時採收」：完成後持續輕輕發光 */
     .steps li:last-child::after {
       content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%;
