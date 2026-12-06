@@ -217,7 +217,7 @@
       position: relative; display: flex; align-items: center;
       height: 100vh; height: 100dvh;
       min-height: 100vh; min-height: 100dvh;
-      overflow: hidden; background: #1a2208; color: #fff;
+      overflow: hidden; background: var(--paper); color: var(--ink);
     }
     .hero-media { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
     .hero-parallax { position: absolute; inset: -10% 0; will-change: transform; }
@@ -264,41 +264,51 @@
     .hero-overlay {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(20, 28, 6, .52) 0%, rgba(20, 28, 6, .12) 18%, rgba(20, 28, 6, .1) 58%, rgba(20, 28, 6, .48) 100%),
-        linear-gradient(90deg, rgba(20, 28, 6, .78) 0%, rgba(20, 28, 6, .52) 34%, rgba(20, 28, 6, .16) 62%, rgba(20, 28, 6, .28) 100%);
+        linear-gradient(90deg, rgba(255, 255, 255, .80) 0%, rgba(255, 255, 255, .70) 26%, rgba(255, 255, 255, .42) 42%, rgba(255, 255, 255, .10) 52%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(0deg, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, .16) 24%, rgba(255, 255, 255, 0) 50%);
     }
-    .hero-copy { position: relative; z-index: 2; padding-block: 120px 88px; max-width: 640px; }
+    .hero-copy {
+      position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 32px;
+      padding-block: 120px 88px;
+    }
+    .hero-logo {
+      flex: none; width: auto; height: 128px; margin-top: 52px;
+      filter: drop-shadow(0 0 18px rgba(255, 255, 255, .95));
+    }
+    .hero-copy-main { min-width: 0; flex: 1; max-width: 640px; }
+    .js .hero-logo {
+      opacity: 0; transform: scale(.88);
+      animation: hero-logo-in .9s var(--ease) .3s forwards;
+    }
+    @keyframes hero-logo-in {
+      from { opacity: 0; transform: scale(.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
     .hero-meta {
       font-family: var(--latin); font-size: 1rem; letter-spacing: .3em;
-      color: var(--sun); text-transform: uppercase; margin-bottom: 36px;
+      color: var(--gold-text); text-transform: uppercase; margin-bottom: 36px;
       display: flex; gap: 16px; align-items: center;
     }
     .hero-meta::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .7; }
     .hero h1 {
       font-size: clamp(2.4rem, 5.4vw, 4.4rem); font-weight: 500;
-      line-height: 1.32; letter-spacing: .1em; color: #fff;
-      text-shadow: 0 2px 28px rgba(0, 0, 0, .35);
+      line-height: 1.32; letter-spacing: .1em; color: var(--ink);
+      text-shadow: 0 0 22px rgba(255, 255, 255, .95), 0 1px 0 rgba(255, 255, 255, .7);
     }
     .hero h1 .gold {
-      color: var(--lime);
-      background: linear-gradient(transparent 68%, rgba(246, 196, 47, .55) 68%);
+      color: var(--gold-text);
+      background: linear-gradient(transparent 68%, rgba(246, 196, 47, .45) 68%);
       padding: 0 .08em;
     }
     .hero .sub {
-      margin-top: 32px; max-width: 440px; color: rgba(255, 255, 255, .88);
-      text-shadow: 0 1px 16px rgba(0, 0, 0, .35);
+      margin-top: 32px; max-width: 440px; color: var(--text);
+      text-shadow: 0 0 16px rgba(255, 255, 255, .9), 0 1px 0 rgba(255, 255, 255, .65);
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
     .hero-place {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .28);
-      font-size: .88rem; color: rgba(255, 255, 255, .78); letter-spacing: .12em; max-width: 440px;
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair);
+      font-size: .88rem; color: var(--muted); letter-spacing: .12em; max-width: 440px;
     }
-    .hero .btn { border-color: rgba(255, 255, 255, .85); color: #fff; }
-    .hero .btn::before { background: #fff; }
-    .hero .btn:hover, .hero .btn:focus-visible { color: var(--ink); }
-    .hero .btn-solid { background: var(--lime); border-color: var(--lime); color: var(--ink); }
-    .hero .btn-solid::before { background: var(--sun); }
-    .hero .btn-solid:hover, .hero .btn-solid:focus-visible { color: var(--ink); border-color: var(--sun); }
     .hero-progress {
       position: absolute; z-index: 2;
       left: max(var(--gutter), calc((100vw - min(100vw - var(--gutter) * 2, var(--max))) / 2));
@@ -313,7 +323,7 @@
     .hero-progress button::after {
       content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; border-radius: 1px;
     }
-    .hero-progress button::before { background: rgba(255, 255, 255, .32); }
+    .hero-progress button::before { background: rgba(47, 61, 11, .28); }
     .hero-progress button::after { right: auto; width: 0; background: var(--lime); }
     .hero-progress button.is-done::after { width: 100%; }
     .hero-progress button.is-current::after { animation: hero-bar 7s linear forwards; }
@@ -323,28 +333,16 @@
     .scroll-cue {
       position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2;
       font-family: var(--latin); font-size: .8rem; letter-spacing: .3em;
-      color: rgba(255, 255, 255, .78); display: flex; flex-direction: column;
+      color: var(--muted); display: flex; flex-direction: column;
       align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap);
     }
     .scroll-cue::after {
       content: ""; width: 1px; height: 44px;
-      background: linear-gradient(rgba(255, 255, 255, .78), transparent);
+      background: linear-gradient(var(--muted), transparent);
       animation: cue 2.4s var(--ease) infinite; transform-origin: top;
     }
     @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-    /* 主視覺滿版時，未捲動的導覽列改用淺色字，捲動後維持原本白底毛玻璃 */
-    .nav:not(.scrolled):not(.menu-open) .brand-name,
-    .nav:not(.scrolled):not(.menu-open) .nav-links a:not(.btn),
-    .nav:not(.scrolled):not(.menu-open) .menu-btn { color: #fff; }
-    .nav:not(.scrolled):not(.menu-open) .brand-name small { color: rgba(255, 255, 255, .8); }
-    .nav:not(.scrolled):not(.menu-open) .brand img { filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .45)); }
-    .nav:not(.scrolled):not(.menu-open) .lang button {
-      border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .12); color: #fff;
-    }
-    .nav:not(.scrolled):not(.menu-open) .lang button[aria-pressed="true"] {
-      background: var(--lime); border-color: var(--lime); color: var(--ink);
-    }
 
     /* =========================================================
        5. 核心數據（深色）
@@ -541,6 +539,7 @@
       .hero-slide img { transform: none; animation: none !important; }
       .hero-parallax { inset: 0; transform: none !important; will-change: auto; }
       .hero-progress button.is-current::after { animation: none !important; width: 0; }
+      .js .hero-logo { opacity: 1; transform: none; animation: none !important; }
     }
 
     /* =========================================================
@@ -587,10 +586,11 @@
       .hero { align-items: flex-end; }
       .hero-overlay {
         background:
-          linear-gradient(180deg, rgba(20, 28, 6, .52) 0%, rgba(20, 28, 6, .12) 26%, rgba(20, 28, 6, .4) 58%, rgba(20, 28, 6, .82) 100%),
-          linear-gradient(90deg, rgba(20, 28, 6, .3) 0%, transparent 70%);
+          linear-gradient(180deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, .36) 40%, rgba(255, 255, 255, .70) 68%, rgba(255, 255, 255, .88) 100%);
       }
-      .hero-copy { padding-block: 88px 88px; max-width: none; }
+      .hero-copy { flex-direction: column; gap: 16px; padding-block: 88px 88px; max-width: none; }
+      .hero-logo { height: 72px; margin-top: 0; }
+      .hero-copy-main { max-width: none; }
       .hero-place { margin-top: 36px; }
       .hero-progress { bottom: 20px; }
       .inquiry .btn { padding: 0 18px; letter-spacing: .06em; }
@@ -894,16 +894,19 @@
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="wrap hero-copy">
-        <p class="hero-meta reveal">Gaoshu, Pingtung</p>
-        <h1 data-i18n="hero.h1" class="reveal" id="hero-title" style="--d:.12s">大武山下的<br><span class="gold">正時</span>金鑽鳳梨</h1>
-        <p data-i18n="hero.sub" class="sub reveal" style="--d:.24s">綠地花漾由高樹農友組成生產合作社，以計畫性契作守護超過 100 公頃鳳梨田，把南國陽光種成外銷日本的好味道。</p>
-        <div class="hero-actions reveal" style="--d:.36s">
-          <a class="btn btn-solid" href="#contact"><span data-i18n="hero.cta1">訂購／洽詢</span><span class="arrow" aria-hidden="true"></span></a>
-          <a data-i18n="hero.cta2" class="btn" href="#story">了解我們</a>
+        <img class="hero-logo" src="images/logo.svg" alt="綠地花漾 標誌" data-i18n-alt="foot.logo" width="140" height="250">
+        <div class="hero-copy-main">
+          <p class="hero-meta reveal" style="--d:1.3s">Gaoshu, Pingtung</p>
+          <h1 data-i18n="hero.h1" class="reveal" id="hero-title" style="--d:1.3s">大武山下的<br><span class="gold">正時</span>金鑽鳳梨</h1>
+          <p data-i18n="hero.sub" class="sub reveal" style="--d:1.55s">綠地花漾由高樹農友組成生產合作社，以計畫性契作守護超過 100 公頃鳳梨田，把南國陽光種成外銷日本的好味道。</p>
+          <div class="hero-actions reveal" style="--d:1.8s">
+            <a class="btn btn-solid" href="#contact"><span data-i18n="hero.cta1">訂購／洽詢</span><span class="arrow" aria-hidden="true"></span></a>
+            <a data-i18n="hero.cta2" class="btn" href="#story">了解我們</a>
+          </div>
+          <p data-i18n="hero.place" class="hero-place reveal" style="--d:2.05s">屏東縣高樹鄉・大武山與隘寮溪畔</p>
         </div>
-        <p data-i18n="hero.place" class="hero-place reveal" style="--d:.48s">屏東縣高樹鄉・大武山與隘寮溪畔</p>
       </div>
-      <div class="hero-progress reveal" style="--d:.6s" role="group" aria-label="主視覺照片" data-i18n-aria-label="hero.slides">
+      <div class="hero-progress reveal" style="--d:2.2s" role="group" aria-label="主視覺照片" data-i18n-aria-label="hero.slides">
         <button type="button" aria-label="大武山下的鳳梨田" data-i18n-aria-label="hero.dot1" aria-current="true"></button>
         <button type="button" aria-label="負責人在田間採收" data-i18n-aria-label="hero.dot2"></button>
         <button type="button" aria-label="田裡結果的金鑽鳳梨" data-i18n-aria-label="hero.dot3"></button>
@@ -2265,6 +2268,8 @@
       const dots = [...hero.querySelectorAll('.hero-progress button')];
       const layer = hero.querySelector('.hero-parallax');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* 進場節奏由 CSS 延遲控制：LOGO 0.3–1.2s，標題從 1.3s 起；立刻加上 .in，不必等 IntersectionObserver */
+      hero.querySelectorAll('.hero-copy .reveal, .hero-progress').forEach(el => el.classList.add('in'));
       const DURATION = 7000;
       let index = 0, timer = null, remain = DURATION, started = 0, paused = false;
 
