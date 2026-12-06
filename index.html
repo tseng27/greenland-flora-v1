@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
   <!--
-    綠地花漾 GreenLand Flora｜品牌官網 v1.2（日系精品．藝廊極簡風）
+    綠地花漾 GreenLand Flora｜品牌官網 v1.3（企業識別色：以官方 LOGO 萊姆綠為主色）
     國立屏北高中 智慧綠農科技實驗班《多媒體與 AI 應用》教學示範
     - 照片全部來自綠地花漾舊官網，只做統一色調與底色，沒有使用 AI 生成圖
     - 「（待補）」＝需要合作社提供的資料；「建議換成實拍照」＝建議之後替換的照片
@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>綠地花漾 GreenLand Flora｜屏東高樹金鑽鳳梨合作社</title>
   <meta name="description" content="綠地花漾｜保證責任屏東縣綠地農特產品生產合作社。屏東高樹大武山與隘寮溪畔，契作超過 100 公頃金鑽鳳梨，TGAP 產銷履歷、ISO 22000 認證、426 項農藥零檢出，外銷日本。">
-  <meta name="theme-color" content="#1f3329">
+  <meta name="theme-color" content="#9fc105">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="綠地花漾 GreenLand Flora">
@@ -38,18 +38,26 @@
        1. 色彩與字體：深墨綠＋暖米白＋霧金，全部用變數
        ========================================================= */
     :root {
-      --ink: #1f3329;          /* 深墨綠：主色、深色區塊 */
-      --paper: #f4efe6;        /* 暖米白：背景 */
-      --gold: #b09a6e;         /* 低飽和霧金：點綴 */
-      --text: #27302b;         /* 內文 */
+      /* 企業識別色（CIS）：全部由官方 LOGO 的萊姆綠 #9FC105 延伸
+         ─ 主色　LOGO 萊姆綠 #9FC105：LOGO、主要按鈕、數據色帶、線條節點
+         ─ 輔色　陽光鳳梨黃 #F6C42F：按鈕 hover、重點光暈（取自金鑽鳳梨果肉）
+         ─ 文字　葉脈深綠 #2F3D0B：同色相加深，用在標題、文字、頁尾
+         ─ 背景　晨光白 #FFFDF5、嫩葉白 #F2F6E1、陽光米 #FFF6DC */
+      --lime: #9fc105;         /* 主色：LOGO 萊姆綠 */
+      --sun: #f6c42f;          /* 輔色：陽光鳳梨黃 */
+      --ink: #2f3d0b;          /* 葉脈深綠：標題、按鈕框線、頁尾 */
+      --paper: #fffdf5;        /* 晨光白：主背景 */
+      --text: #2b3318;         /* 內文 */
 
-      --paper-2: #ece5d8;      /* 米白的深一階：交替區塊、產品台面 */
-      --muted: #6a706b;
-      --on-ink: #efe9dd;       /* 深色區塊上的文字 */
-      --on-ink-muted: rgba(239, 233, 221, .66);
-      --gold-text: #8a7547;    /* 霧金在淺底上的文字版 */
-      --hair: rgba(31, 51, 41, .16);        /* 極細邊線 */
-      --hair-ink: rgba(239, 233, 221, .18); /* 深底上的極細邊線 */
+      --mist: #f2f6e1;         /* 嫩葉白：產品台面、品質區塊 */
+      --paper-2: #fff6dc;      /* 陽光米：交替區塊 */
+      --gold: var(--lime);     /* 線條、節點等點綴（沿用變數名稱） */
+      --muted: #5f6853;
+      --on-ink: #f1f5df;       /* 深綠頁尾上的文字 */
+      --on-ink-muted: rgba(241, 245, 223, .72);
+      --gold-text: #557000;    /* LOGO 綠的文字版：淺底對比 ≥ 5:1 */
+      --hair: rgba(47, 61, 11, .14);        /* 極細邊線 */
+      --hair-ink: rgba(241, 245, 223, .2);  /* 深底上的極細邊線 */
 
       --serif: "Noto Serif TC", serif;
       --latin: "Cormorant Garamond", "Times New Roman", serif;
@@ -73,7 +81,7 @@
     p { margin: 0; }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    ::selection { background: var(--gold); color: #fff; }
+    ::selection { background: var(--sun); color: var(--ink); }
     :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .wrap { width: min(100% - var(--gutter) * 2, var(--max)); margin-inline: auto; }
@@ -81,6 +89,9 @@
     .dark { background: var(--ink); color: var(--on-ink); }
     .dark h1, .dark h2, .dark h3 { color: var(--on-ink); }
     .tone { background: var(--paper-2); }
+    .mist { background: var(--mist); }
+    /* LOGO 萊姆綠色帶 */
+    .lime { background: var(--lime); color: var(--ink); }
 
     /* 英文細小標：編號＋字距拉開的英文 */
     .label {
@@ -88,7 +99,7 @@
       font-family: var(--latin); font-size: 1rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-text);
     }
     .label::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
-    .dark .label { color: var(--gold); }
+    .dark .label { color: var(--lime); }
     .label i { font-style: italic; text-transform: none; letter-spacing: .04em; font-size: 1.1rem; }
     .h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); }
     .sub { margin-top: 18px; color: var(--muted); max-width: 560px; font-weight: 300; font-size: clamp(1rem, 1.4vw, 1.08rem); }
@@ -97,11 +108,11 @@
     .sec-head .sub { justify-self: end; margin-top: 0; }
 
     /* 待補 / 照片建議 */
-    .todo { font-size: .8rem; color: var(--gold-text); border-bottom: 1px dashed var(--gold); letter-spacing: .04em; }
-    .dark .todo { color: var(--gold); }
+    .todo { font-size: .8rem; color: var(--gold-text); border-bottom: 1px dashed var(--lime); letter-spacing: .04em; }
+    .dark .todo { color: var(--sun); }
     .photo-note {
       position: absolute; left: 16px; bottom: 16px; z-index: 2; font-size: .75rem; letter-spacing: .06em;
-      color: var(--text); background: rgba(244, 239, 230, .86); border: 1px solid var(--hair); padding: 4px 12px;
+      color: var(--text); background: rgba(255, 253, 245, .88); border: 1px solid var(--hair); padding: 4px 12px;
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     }
 
@@ -125,14 +136,15 @@
     .btn .arrow { width: 18px; height: 1px; background: currentColor; position: relative; transition: width .4s var(--ease); }
     .btn .arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
     .btn:hover .arrow { width: 28px; }
-    .btn-solid { background: var(--ink); color: var(--paper); }
-    .btn-solid::before { background: var(--gold); }
-    .btn-solid:hover, .btn-solid:focus-visible { color: var(--ink); border-color: var(--gold); }
+    .btn-solid { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .btn-solid::before { background: var(--sun); }
+    .btn-solid:hover, .btn-solid:focus-visible { color: var(--ink); border-color: var(--sun); }
     .dark .btn { border-color: var(--on-ink); color: var(--on-ink); }
     .dark .btn::before { background: var(--on-ink); }
     .dark .btn:hover, .dark .btn:focus-visible { color: var(--ink); }
-    .dark .btn-solid { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-    .dark .btn-solid::before { background: var(--on-ink); }
+    .dark .btn-solid { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .dark .btn-solid::before { background: var(--sun); }
+    .dark .btn-solid:hover { border-color: var(--sun); }
     .btn.is-pending { border-style: dashed; }
 
     .text-link {
@@ -160,7 +172,7 @@
       border-bottom: 1px solid transparent;
     }
     .nav.scrolled {
-      height: 64px; background: rgba(244, 239, 230, .72); border-bottom-color: var(--hair);
+      height: 64px; background: rgba(255, 253, 245, .78); border-bottom-color: var(--hair);
       backdrop-filter: saturate(1.2) blur(14px); -webkit-backdrop-filter: saturate(1.2) blur(14px);
     }
     .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -190,13 +202,14 @@
     .hero-meta::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
     .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); font-weight: 500; line-height: 1.32; letter-spacing: .1em; }
     .hero h1 .gold { color: var(--gold-text); }
+    .hero h1 .gold { background: linear-gradient(transparent 68%, rgba(246, 196, 47, .45) 68%); padding: 0 .08em; }
     .hero .sub { margin-top: 32px; max-width: 420px; color: var(--text); opacity: .8; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
     .hero-place { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: .88rem; color: var(--muted); letter-spacing: .12em; max-width: 420px; }
     .hero-media { position: relative; min-height: 560px; margin-right: calc((100vw - min(100vw - var(--gutter) * 2, var(--max))) / -2); overflow: hidden; }
     .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; transform: scale(1.06); transition: transform 2.4s var(--ease); }
     .loaded .hero-media img { transform: scale(1); }
-    .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--paper) 0%, rgba(244,239,230,0) 18%); }
+    .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--paper) 0%, rgba(255,253,245,0) 18%); }
     .scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); font-family: var(--latin); font-size: .8rem; letter-spacing: .3em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap); }
     .scroll-cue::after { content: ""; width: 1px; height: 44px; background: linear-gradient(var(--muted), transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
     @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
@@ -204,19 +217,19 @@
     /* =========================================================
        5. 核心數據（深色）
        ========================================================= */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair-ink); border-bottom: 1px solid var(--hair-ink); }
-    .stat { padding: 48px 28px 44px; border-left: 1px solid var(--hair-ink); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(47, 61, 11, .25); border-bottom: 1px solid rgba(47, 61, 11, .25); }
+    .stat { padding: 48px 28px 44px; border-left: 1px solid rgba(47, 61, 11, .25); }
     .stat:first-child { border-left: 0; padding-left: 0; }
-    .stat-num { font-family: var(--latin); font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1; color: var(--gold); font-weight: 500; letter-spacing: .02em; }
-    .stat-num small { font-family: var(--sans); font-size: .9rem; color: var(--on-ink); margin-left: 6px; letter-spacing: .1em; font-weight: 300; }
+    .stat-num { font-family: var(--latin); font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1; color: var(--ink); font-weight: 500; letter-spacing: .02em; }
+    .stat-num small { font-family: var(--sans); font-size: .9rem; color: var(--ink); margin-left: 6px; letter-spacing: .1em; font-weight: 400; }
     .stat-label { margin-top: 20px; font-family: var(--serif); letter-spacing: .14em; }
-    .stat-desc { margin-top: 8px; font-size: .9rem; color: var(--on-ink-muted); line-height: 1.8; font-weight: 300; }
+    .stat-desc { margin-top: 8px; font-size: .9rem; color: var(--ink); line-height: 1.8; font-weight: 400; }
 
     /* =========================================================
        6. 品牌故事
        ========================================================= */
     .story-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(40px, 8vw, 120px); align-items: center; }
-    .frame { position: relative; overflow: hidden; background: var(--paper-2); }
+    .frame { position: relative; overflow: hidden; background: var(--mist); }
     .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
     .frame:hover img { transform: scale(1.04); }
     .story-media { aspect-ratio: 4 / 5; }
@@ -246,9 +259,9 @@
     .steps li { counter-increment: s; padding: 36px 20px 8px 0; position: relative; }
     .steps li::before {   /* 時間軸上的節點 */
       content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--paper-2); border: 1px solid var(--gold);
+      background: var(--paper-2); border: 1px solid var(--lime);
     }
-    .steps li:last-child::before { background: var(--gold); }
+    .steps li:last-child::before { background: var(--sun); border-color: var(--sun); }
     .steps .no { font-family: var(--latin); font-style: italic; color: var(--gold-text); font-size: 1.05rem; display: block; margin-bottom: 8px; }
     .steps .no::before { content: "0" counter(s); }
     .steps h3 { font-size: 1.15rem; letter-spacing: .14em; transition: color .4s var(--ease); }
@@ -265,14 +278,15 @@
     .js .steps.in::after { transform: scaleX(1); }
     .js .steps li::before { transition: background-color .5s var(--ease) calc(var(--i) * .45s + .3s), transform .5s var(--ease); }
     .js .steps li:last-child::before { background: var(--paper-2); }
-    .js .steps.in li::before, .js .steps.in li:last-child::before { background: var(--gold); }
+    .js .steps.in li::before { background: var(--lime); }
+    .js .steps.in li:last-child::before { background: var(--sun); border-color: var(--sun); }
     .js .steps li .no, .js .steps li h3 { opacity: 0; transform: translateY(12px); transition: opacity .8s var(--ease), transform .8s var(--ease), color .4s var(--ease); transition-delay: calc(var(--i) * .45s + .4s); }
     .js .steps li h3 { transition-delay: calc(var(--i) * .45s + .5s), calc(var(--i) * .45s + .5s), 0s; }
     .js .steps.in li .no, .js .steps.in li h3 { opacity: 1; transform: none; }
     /* 最後一站「正時採收」：完成後持續輕輕發光 */
     .steps li:last-child::after {
       content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%;
-      border: 1px solid var(--gold); opacity: 0; pointer-events: none;
+      border: 1px solid var(--sun); opacity: 0; pointer-events: none;
     }
     .steps.in li:last-child::after { animation: harvest 2.4s var(--ease) 3.2s infinite; }
     @keyframes harvest { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
@@ -296,20 +310,20 @@
     /* =========================================================
        9. 品質認證（深色）
        ========================================================= */
-    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair-ink); }
-    .cert { padding: 44px 32px 40px; border-right: 1px solid var(--hair-ink); display: flex; flex-direction: column; transition: background-color .5s var(--ease); }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); }
+    .cert { padding: 44px 32px 40px; border-right: 1px solid var(--hair); display: flex; flex-direction: column; transition: background-color .5s var(--ease); }
     .cert:first-child { padding-left: 0; }
     .cert:last-child { border-right: 0; padding-right: 0; }
-    .cert-mark { font-family: var(--latin); font-size: clamp(2.6rem, 4.4vw, 3.4rem); color: var(--gold); line-height: 1; letter-spacing: .02em; }
-    .cert-mark small { font-size: .38em; letter-spacing: .2em; margin-left: 8px; color: var(--on-ink-muted); font-family: var(--sans); }
+    .cert-mark { font-family: var(--latin); font-size: clamp(2.6rem, 4.4vw, 3.4rem); color: var(--gold-text); line-height: 1; letter-spacing: .02em; }
+    .cert-mark small { font-size: .38em; letter-spacing: .2em; margin-left: 8px; color: var(--muted); font-family: var(--sans); }
     .cert h3 { margin-top: 22px; font-size: 1.2rem; letter-spacing: .14em; }
-    .cert p { margin-top: 12px; color: var(--on-ink-muted); font-size: .95rem; font-weight: 300; }
+    .cert p { margin-top: 12px; color: var(--muted); font-size: .95rem; font-weight: 300; }
     .doc-slot {
-      margin-top: auto; aspect-ratio: 4 / 3; border: 1px dashed var(--hair-ink); display: grid; place-items: center; text-align: center;
-      color: var(--on-ink-muted); font-size: .85rem; letter-spacing: .08em; line-height: 1.8;
+      margin-top: auto; aspect-ratio: 4 / 3; border: 1px dashed rgba(47, 61, 11, .3); display: grid; place-items: center; text-align: center;
+      color: var(--muted); background: rgba(255, 253, 245, .6); font-size: .85rem; letter-spacing: .08em; line-height: 1.8;
     }
     .cert p { margin-bottom: 32px; }
-    .cert-note { margin-top: 48px; color: var(--on-ink-muted); font-size: .95rem; font-weight: 300; letter-spacing: .06em; }
+    .cert-note { margin-top: 48px; color: var(--muted); font-size: .95rem; font-weight: 300; letter-spacing: .06em; }
 
     /* =========================================================
        10. 經營理念
@@ -367,10 +381,10 @@
     .footer-grid h3 { font-size: 1rem; letter-spacing: .16em; margin-bottom: 14px; }
     .footer-grid ul { list-style: none; margin: 0; padding: 0; }
     .footer-grid a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--on-ink-muted); transition: color .3s; }
-    .footer-grid a:hover { color: var(--gold); }
+    .footer-grid a:hover { color: var(--sun); }
     .footer-grid p { color: var(--on-ink-muted); }
     .footer-brand { display: flex; gap: 16px; align-items: flex-start; }
-    .footer-brand img { width: 34px; height: 58px; object-fit: contain; background: var(--on-ink); padding: 4px; flex: none; }
+    .footer-brand img { width: 34px; height: 58px; object-fit: contain; background: #fff; padding: 4px; flex: none; }
     .copyright { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--hair-ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .8rem; color: var(--on-ink-muted); letter-spacing: .06em; }
 
     /* =========================================================
@@ -395,7 +409,7 @@
     @media (max-width: 1024px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--hair-ink); }
+      .stat:nth-child(n+3) { border-top: 1px solid rgba(47, 61, 11, .25); }
       /* 平板與手機：時間軸改成直向，金線由上往下畫 */
       .steps { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--hair); margin-left: 4px; }
       .steps li { padding: 0 0 28px 28px; }
@@ -406,7 +420,7 @@
       .steps .no { display: inline; margin-right: 12px; }
       .steps h3 { display: inline; }
       .cert-grid { grid-template-columns: 1fr; }
-      .cert { padding: 40px 0; border-right: 0; border-bottom: 1px solid var(--hair-ink); }
+      .cert { padding: 40px 0; border-right: 0; border-bottom: 1px solid var(--hair); }
       .doc-slot { aspect-ratio: 16 / 7; }
       .contact-grid { grid-template-columns: 1fr; }
     }
@@ -414,7 +428,7 @@
       .menu-btn { display: block; }
       .nav-links {
         position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
-        background: rgba(244, 239, 230, .97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        background: rgba(255, 253, 245, .97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         padding: 8px var(--gutter) 28px; border-bottom: 1px solid var(--hair);
         opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
       }
@@ -423,7 +437,7 @@
       .nav-links a:not(.btn)::after { display: none; }
       .nav-links .btn { margin-top: 20px; width: 100%; min-height: var(--tap); }
       .nav, .nav.scrolled { height: 64px; }
-      .nav.menu-open { background: rgba(244, 239, 230, .97); border-bottom-color: var(--hair); }
+      .nav.menu-open { background: rgba(255, 253, 245, .97); border-bottom-color: var(--hair); }
       .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
       .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -432,7 +446,7 @@
       .hero-grid { grid-template-columns: 1fr; min-height: 0; }
       .hero-media { order: -1; margin: 0 calc(var(--gutter) * -1); min-height: 0; aspect-ratio: 4 / 3.4; }
       .hero-media img { object-position: 62% 40%; }
-      .hero-media::after { background: linear-gradient(180deg, rgba(244,239,230,0) 80%, var(--paper) 100%); }
+      .hero-media::after { background: linear-gradient(180deg, rgba(255,253,245,0) 80%, var(--paper) 100%); }
       .inquiry .btn { padding: 0 18px; letter-spacing: .06em; }
       .hero-copy { padding-block: 40px 72px; }
       .hero-actions .btn { flex: 1 1 100%; }
@@ -453,7 +467,7 @@
     }
     @media (max-width: 560px) {
       .stats-grid { grid-template-columns: 1fr; }
-      .stat { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 28px 0; border-left: 0 !important; border-top: 1px solid var(--hair-ink); }
+      .stat { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 28px 0; border-left: 0 !important; border-top: 1px solid rgba(47, 61, 11, .25); }
       .stat:first-child { border-top: 0; }
       .stat-num { grid-row: span 2; font-size: 2.6rem; }
       .stat-num small { display: block; margin: 6px 0 0; }
@@ -507,7 +521,7 @@
     </section>
 
     <!-- ===================== 核心數據（深色） ===================== -->
-    <section class="dark" id="stats" aria-label="核心數據" style="padding-block: clamp(56px, 7vw, 96px)">
+    <section class="lime" id="stats" aria-label="核心數據" style="padding-block: clamp(56px, 7vw, 96px)">
       <div class="wrap stats-grid">
         <div class="stat reveal"><div class="stat-num">100<small>+ 公頃</small></div><div class="stat-label">計畫性契作面積</div><p class="stat-desc">與高樹在地農友契作，價格不隨市場漲跌，保障農民與客戶。</p></div>
         <div class="stat reveal" style="--d:.1s"><div class="stat-num">426<small>項</small></div><div class="stat-label">農藥零檢出</div><p class="stat-desc">農產品檢驗報告：426 項農藥定量分析零檢出。</p></div>
@@ -602,7 +616,7 @@
     </section>
 
     <!-- ===================== 品質把關（深色） ===================== -->
-    <section class="section dark" id="quality" aria-labelledby="quality-title">
+    <section class="section mist" id="quality" aria-labelledby="quality-title">
       <div class="wrap">
         <div class="sec-head">
           <div><p class="label reveal">04<i>Quality Assurance</i></p><h2 class="h2 reveal" id="quality-title" style="--d:.1s">層層把關，處處用心</h2></div>
@@ -720,7 +734,7 @@
         </div>
       </div>
       <div class="copyright">
-        <span>© 綠地花漾 GreenLand Flora｜品牌網站 v1.2</span>
+        <span>© 綠地花漾 GreenLand Flora｜品牌網站 v1.3</span>
         <span>屏北高中 智慧綠農科技實驗班 教學示範作品（非官方網站）｜圖片來源：綠地花漾官網 greenlandflora.com.tw</span>
       </div>
     </footer>
