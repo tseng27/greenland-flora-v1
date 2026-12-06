@@ -586,6 +586,15 @@
     .pledge li { padding: 18px 8px; text-align: center; border-left: 1px solid var(--hair); font-family: var(--serif); color: var(--ink); letter-spacing: .14em; line-height: 1.3; }
     .pledge li:first-child { border-left: 0; }
     .pledge small { display: block; margin-top: 6px; font-family: var(--latin); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); }
+    /* 四項堅持：依序浮現 */
+    .js .pledge.reveal { opacity: 1; transform: none; }
+    .js .pledge li { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .js .pledge.in li { opacity: 1; transform: none; }
+    .js .pledge.in li:nth-child(1) { transition-delay: .3s; }
+    .js .pledge.in li:nth-child(2) { transition-delay: .65s; }
+    .js .pledge.in li:nth-child(3) { transition-delay: 1s; }
+    .js .pledge.in li:nth-child(4) { transition-delay: 1.35s; }
+    @media (prefers-reduced-motion: reduce) { .js .pledge li { opacity: 1; transform: none; transition: none; } }
 
     .footer-grid ul { columns: 2; column-gap: 24px; }
 
@@ -794,11 +803,77 @@
       </div>
     </section>
 
+    <!-- ===================== 經營理念 ===================== -->
+    <section class="section tone philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap">
+        <div class="phil-grid">
+          <div class="frame phil-media reveal-img"><img src="images/farmer-pineapple.webp" alt="綠地合作社農友在田間抱著剛採收的金鑽鳳梨" data-i18n-alt="phil.alt" width="1200" height="856" loading="lazy"></div>
+          <div class="phil-text">
+            <p class="label reveal">02<i>Philosophy</i></p>
+            <h2 data-i18n="phil.h2" class="sr-only" id="philosophy-title">我們的經營理念</h2>
+            <p data-i18n="phil.motto" class="motto reveal" style="--d:.1s"><span class="nw">四季<em>有時</em></span>　<span class="nw">採收<em>正時</em></span></p>
+            <p data-i18n="phil.spirit" class="spirit reveal" style="--d:.15s">耕種精神：「農人之道、孕育有時、採收正時」</p>
+            <p data-i18n="phil.sub" class="sub reveal" style="--d:.2s">隨著土地、節氣的脈絡運行，孕育「正時」的鳳梨。改變從種植鳳梨起家的綠地農友思維，推動契作的計劃性生產，不因市場價格漲跌，影響客戶與農民權益，不使用生長激素，秉持安全、健康、幸福、責任的生產堅持，提供您最正時的優良農產。</p>
+            <ul class="pledge reveal" style="--d:0s"><li><span data-i18n="pledge.1">安全</span><small>Safety</small></li><li><span data-i18n="pledge.2">健康</span><small>Health</small></li><li><span data-i18n="pledge.3">幸福</span><small>Happiness</small></li><li><span data-i18n="pledge.4">責任</span><small>Responsibility</small></li></ul>
+          </div>
+        </div>
+        <div class="values">
+          <div class="value reveal" style="--d:0s"><h3 data-i18n="phil.v1.h">計畫性契作</h3><p data-i18n="phil.v1.p">推動契作的計畫性生產，不因市場價格漲跌影響農民與客戶權益。</p></div>
+          <div class="value reveal" style="--d:.35s"><h3 data-i18n="phil.v2.h">安全健康</h3><p data-i18n="phil.v2.p">不使用生長激素，副產品加工不添加人工化學香料。</p></div>
+          <div class="value reveal" style="--d:.7s"><h3 data-i18n="phil.v3.h">在地共好</h3><p data-i18n="phil.v3.p">輔導農友認識土壤、施肥與病蟲害管理，並透過異業合作為綠地體系創造更高附加價值。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 品質把關 ===================== -->
+    <section class="section mist" id="quality" aria-labelledby="quality-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="label reveal">03<i>Quality Assurance</i></p><h2 data-i18n="qual.h2" class="h2 reveal" id="quality-title" style="--d:.1s">層層把關，處處用心</h2></div>
+          <p data-i18n="qual.sub" class="sub reveal" style="--d:.2s">從土壤、灌溉水到包裝廠，用公開的檢驗與認證，讓每一顆鳳梨都能安心入口。</p>
+        </div>
+        <p data-i18n="qual.lead" class="lead reveal">綠地誠心嚴選、品質把關，確保合作農友了解土壤養分、肥料使用、病蟲害管理等種植知識，檢驗灌溉水源及土壤重金屬，以最好的種植環境，才能通過TGAP產銷履歷認證、ISO22000:2005認證、達到農藥零檢出的最佳品質。</p>
+        <div class="cert-grid">
+          <article class="cert reveal">
+            <div class="cert-mark">426<small data-i18n="qual.c1.u">項零檢出</small></div>
+            <h3 data-i18n="qual.c1.h">426 項農藥零檢出</h3>
+            <p data-i18n="qual.c1.p">農產品送驗 426 項農藥定量分析，結果零檢出。</p>
+            <!-- 放檢驗報告：把下面 div 換成 <img src="images/report-426.webp" alt="426 項農藥檢驗報告" loading="lazy"> -->
+            <div class="doc-slot"><span data-i18n="qual.c1.doc">檢驗報告圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
+          </article>
+          <article class="cert reveal" style="--d:.12s">
+            <div class="cert-mark">TGAP</div>
+            <h3 data-i18n="qual.c2.h">TGAP 產銷履歷</h3>
+            <p data-i18n="qual.c2.p">記錄種植、施肥、採收等流程，鳳梨果品通過產銷履歷驗證。</p>
+            <div class="doc-slot"><span data-i18n="qual.c2.doc">產銷履歷證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
+          </article>
+          <article class="cert reveal" style="--d:.24s">
+            <div class="cert-mark">ISO<small>22000</small></div>
+            <h3 data-i18n="qual.c3.h">ISO22000:2005 包裝廠</h3>
+            <p data-i18n="qual.c3.p">包裝廠通過 ISO22000:2005 食品安全管理系統認證。</p>
+            <div class="doc-slot"><span data-i18n="qual.c3.doc">ISO22000 證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
+          </article>
+        </div>
+        <p data-i18n="qual.note" class="cert-note reveal">綠地鳳梨保證符合時令，種植過程不用生長激素，副產品加工過程不添加人工化學香料。</p>
+        <div class="assure">
+          <h3 data-i18n="assure.h">品質保證</h3>
+          <p data-i18n="assure.lead" class="lead">綠地生產合作社，誠心嚴選品質把關，提供農民最好的種植環境及銷售通路，並給消費者最佳產品品質。綠地生產，即是安心信賴的保證。</p>
+          <ul class="badges">
+          <li class="reveal" style="--d:.0s"><img src="images/badge-1.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.1">包裝廠ISO22000認證</span></li>
+          <li class="reveal" style="--d:.1s"><img src="images/badge-2.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.2">農產品檢驗報告 – 426項農藥定量分析零檢出</span></li>
+          <li class="reveal" style="--d:.2s"><img src="images/badge-3.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.3">農產品土壤 – 重金屬報告</span></li>
+          <li class="reveal" style="--d:.3s"><img src="images/badge-4.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.4">農產品灌溉水 – 重金屬報告</span></li>
+          <li class="reveal" style="--d:.4s"><img src="images/badge-5.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.5">鳳梨果品產銷履歷認證</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== 生產過程：生產流程＋鮮果集貨包裝流程 ===================== -->
     <section class="section tone" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">02<i>From Field to You</i></p><h2 data-i18n="proc.h2" class="h2 reveal" id="process-title" style="--d:.1s">生產過程</h2></div>
+          <div><p class="label reveal">04<i>From Field to You</i></p><h2 data-i18n="proc.h2" class="h2 reveal" id="process-title" style="--d:.1s">生產過程</h2></div>
           <p data-i18n="proc.sub" class="sub reveal" style="--d:.2s">從整地到採收的六個步驟，順著節氣進行；採收後再經八道集貨包裝流程出貨。</p>
         </div>
         <div class="flow">
@@ -843,7 +918,7 @@
     <section class="section" id="products" aria-labelledby="products-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">03<i>Products</i></p><h2 data-i18n="prod.h2" class="h2 reveal" id="products-title" style="--d:.1s">產品介紹</h2></div>
+          <div><p class="label reveal">05<i>Products</i></p><h2 data-i18n="prod.h2" class="h2 reveal" id="products-title" style="--d:.1s">產品介紹</h2></div>
           <p data-i18n="prod.sub" class="sub reveal" style="--d:.2s">以高樹金鑽鳳梨為主力，另有多種季節時令水果與果乾。</p>
         </div>
         <p data-i18n="prod.sig" class="products-sub reveal">主打產品</p>
@@ -962,72 +1037,6 @@
             <p data-i18n="dried.6.d">清甜紅龍果乾，含豐富花青素，每一片都是營養精華！</p>
           </li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 品質把關 ===================== -->
-    <section class="section mist" id="quality" aria-labelledby="quality-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div><p class="label reveal">04<i>Quality Assurance</i></p><h2 data-i18n="qual.h2" class="h2 reveal" id="quality-title" style="--d:.1s">層層把關，處處用心</h2></div>
-          <p data-i18n="qual.sub" class="sub reveal" style="--d:.2s">從土壤、灌溉水到包裝廠，用公開的檢驗與認證，讓每一顆鳳梨都能安心入口。</p>
-        </div>
-        <p data-i18n="qual.lead" class="lead reveal">綠地誠心嚴選、品質把關，確保合作農友了解土壤養分、肥料使用、病蟲害管理等種植知識，檢驗灌溉水源及土壤重金屬，以最好的種植環境，才能通過TGAP產銷履歷認證、ISO22000:2005認證、達到農藥零檢出的最佳品質。</p>
-        <div class="cert-grid">
-          <article class="cert reveal">
-            <div class="cert-mark">426<small data-i18n="qual.c1.u">項零檢出</small></div>
-            <h3 data-i18n="qual.c1.h">426 項農藥零檢出</h3>
-            <p data-i18n="qual.c1.p">農產品送驗 426 項農藥定量分析，結果零檢出。</p>
-            <!-- 放檢驗報告：把下面 div 換成 <img src="images/report-426.webp" alt="426 項農藥檢驗報告" loading="lazy"> -->
-            <div class="doc-slot"><span data-i18n="qual.c1.doc">檢驗報告圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-          <article class="cert reveal" style="--d:.12s">
-            <div class="cert-mark">TGAP</div>
-            <h3 data-i18n="qual.c2.h">TGAP 產銷履歷</h3>
-            <p data-i18n="qual.c2.p">記錄種植、施肥、採收等流程，鳳梨果品通過產銷履歷驗證。</p>
-            <div class="doc-slot"><span data-i18n="qual.c2.doc">產銷履歷證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-          <article class="cert reveal" style="--d:.24s">
-            <div class="cert-mark">ISO<small>22000</small></div>
-            <h3 data-i18n="qual.c3.h">ISO22000:2005 包裝廠</h3>
-            <p data-i18n="qual.c3.p">包裝廠通過 ISO22000:2005 食品安全管理系統認證。</p>
-            <div class="doc-slot"><span data-i18n="qual.c3.doc">ISO22000 證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
-          </article>
-        </div>
-        <p data-i18n="qual.note" class="cert-note reveal">綠地鳳梨保證符合時令，種植過程不用生長激素，副產品加工過程不添加人工化學香料。</p>
-        <div class="assure">
-          <h3 data-i18n="assure.h">品質保證</h3>
-          <p data-i18n="assure.lead" class="lead">綠地生產合作社，誠心嚴選品質把關，提供農民最好的種植環境及銷售通路，並給消費者最佳產品品質。綠地生產，即是安心信賴的保證。</p>
-          <ul class="badges">
-          <li class="reveal" style="--d:.0s"><img src="images/badge-1.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.1">包裝廠ISO22000認證</span></li>
-          <li class="reveal" style="--d:.1s"><img src="images/badge-2.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.2">農產品檢驗報告 – 426項農藥定量分析零檢出</span></li>
-          <li class="reveal" style="--d:.2s"><img src="images/badge-3.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.3">農產品土壤 – 重金屬報告</span></li>
-          <li class="reveal" style="--d:.3s"><img src="images/badge-4.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.4">農產品灌溉水 – 重金屬報告</span></li>
-          <li class="reveal" style="--d:.4s"><img src="images/badge-5.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.5">鳳梨果品產銷履歷認證</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 經營理念 ===================== -->
-    <section class="section tone philosophy" id="philosophy" aria-labelledby="philosophy-title">
-      <div class="wrap">
-        <div class="phil-grid">
-          <div class="frame phil-media reveal-img"><img src="images/farmer-pineapple.webp" alt="綠地合作社農友在田間抱著剛採收的金鑽鳳梨" data-i18n-alt="phil.alt" width="1200" height="856" loading="lazy"></div>
-          <div class="phil-text">
-            <p class="label reveal">05<i>Philosophy</i></p>
-            <h2 data-i18n="phil.h2" class="sr-only" id="philosophy-title">我們的經營理念</h2>
-            <p data-i18n="phil.motto" class="motto reveal" style="--d:.1s"><span class="nw">四季<em>有時</em></span>　<span class="nw">採收<em>正時</em></span></p>
-            <p data-i18n="phil.spirit" class="spirit reveal" style="--d:.15s">耕種精神：「農人之道、孕育有時、採收正時」</p>
-            <p data-i18n="phil.sub" class="sub reveal" style="--d:.2s">隨著土地、節氣的脈絡運行，孕育「正時」的鳳梨。改變從種植鳳梨起家的綠地農友思維，推動契作的計劃性生產，不因市場價格漲跌，影響客戶與農民權益，不使用生長激素，秉持安全、健康、幸福、責任的生產堅持，提供您最正時的優良農產。</p>
-            <ul class="pledge reveal" style="--d:.25s"><li><span data-i18n="pledge.1">安全</span><small>Safety</small></li><li><span data-i18n="pledge.2">健康</span><small>Health</small></li><li><span data-i18n="pledge.3">幸福</span><small>Happiness</small></li><li><span data-i18n="pledge.4">責任</span><small>Responsibility</small></li></ul>
-          </div>
-        </div>
-        <div class="values">
-          <div class="value reveal"><h3 data-i18n="phil.v1.h">計畫性契作</h3><p data-i18n="phil.v1.p">推動契作的計畫性生產，不因市場價格漲跌影響農民與客戶權益。</p></div>
-          <div class="value reveal" style="--d:.1s"><h3 data-i18n="phil.v2.h">安全健康</h3><p data-i18n="phil.v2.p">不使用生長激素，副產品加工不添加人工化學香料。</p></div>
-          <div class="value reveal" style="--d:.2s"><h3 data-i18n="phil.v3.h">在地共好</h3><p data-i18n="phil.v3.p">輔導農友認識土壤、施肥與病蟲害管理，並透過異業合作為綠地體系創造更高附加價值。</p></div>
         </div>
       </div>
     </section>
@@ -1306,10 +1315,10 @@
           <h3 data-i18n="foot.nav">網站導覽</h3>
           <ul>
             <li><a data-i18n="nav.about" href="#story">關於綠地</a></li>
-            <li><a data-i18n="foot.proc" href="#process">生產過程</a></li>
             <li><a data-i18n="foot.phil" href="#philosophy">經營理念</a></li>
-            <li><a data-i18n="nav.products" href="#products">產品介紹</a></li>
             <li><a data-i18n="nav.quality" href="#quality">品質把關</a></li>
+            <li><a data-i18n="foot.proc" href="#process">生產過程</a></li>
+            <li><a data-i18n="nav.products" href="#products">產品介紹</a></li>
             <li><a data-i18n="nav.news" href="#news">最新消息</a></li>
             <li><a data-i18n="nav.media" href="#media">媒體報導</a></li>
             <li><a data-i18n="nav.contact" href="#contact">聯絡我們</a></li>
