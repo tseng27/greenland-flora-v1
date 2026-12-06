@@ -2,22 +2,38 @@
 <html lang="zh-Hant-TW">
 <head>
   <!--
-    綠地花漾 GreenLand Flora｜品牌官網 v1.3（企業識別色：以官方 LOGO 萊姆綠為主色）
+    綠地花漾 GreenLand Flora｜品牌官網 v1.4（企業識別色：以官方 LOGO 萊姆綠為主色）
     國立屏北高中 智慧綠農科技實驗班《多媒體與 AI 應用》教學示範
+    - v1.4：補齊舊官網的全部內容（關於、最新消息、產品介紹、媒體報導、聯絡我們），並新增 中／日／EN 三語切換
     - 照片全部來自綠地花漾舊官網，只做統一色調與底色，沒有使用 AI 生成圖
-    - 「（待補）」＝需要合作社提供的資料；「建議換成實拍照」＝建議之後替換的照片
+    - 語言：中文直接寫在 HTML，日文、英文在檔案中的 #i18n-data（JSON）；網址可用 ?lang=ja、?lang=en
+    - 「（待補）」＝需要合作社提供的資料；「（待核）」＝日期或內容需向合作社確認
     - 本版仍不含 360 虛擬農場 / WebVR，留到 v2.0
   -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>綠地花漾 GreenLand Flora｜屏東高樹金鑽鳳梨合作社</title>
-  <meta name="description" content="綠地花漾｜保證責任屏東縣綠地農特產品生產合作社。屏東高樹大武山與隘寮溪畔，契作超過 100 公頃金鑽鳳梨，TGAP 產銷履歷、ISO 22000 認證、426 項農藥零檢出，外銷日本。">
+  <script>
+    /* 先決定語言，避免畫面閃一下：?lang= ＞ 上次的選擇 */
+    (function () {
+      var m = {ja: 'ja', jp: 'ja', en: 'en', zh: 'zh-Hant-TW', tw: 'zh-Hant-TW'};
+      var q = new URLSearchParams(location.search).get('lang'), s = null;
+      try { s = localStorage.getItem('gl-lang'); } catch (e) {}
+      var l = m[(q || s || '').toLowerCase()];
+      if (l) document.documentElement.lang = l;
+    })();
+  </script>
+
+  <title data-i18n="meta.title">綠地花漾 GreenLand Flora｜屏東高樹金鑽鳳梨合作社</title>
+  <meta name="description" content="綠地花漾｜保證責任屏東縣綠地農特產品生產合作社。2005 年 8 月成立於屏東高樹，大武山與隘寮溪畔鳳梨種植面積超過 100 公頃，TGAP 產銷履歷、ISO22000 認證、426 項農藥零檢出，外銷日本。" data-i18n-content="meta.desc">
   <meta name="theme-color" content="#9fc105">
+  <link rel="alternate" hreflang="zh-Hant" href="https://tseng27.github.io/greenland-flora-v1/">
+  <link rel="alternate" hreflang="ja" href="https://tseng27.github.io/greenland-flora-v1/?lang=ja">
+  <link rel="alternate" hreflang="en" href="https://tseng27.github.io/greenland-flora-v1/?lang=en">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="綠地花漾 GreenLand Flora">
-  <meta property="og:title" content="綠地花漾｜大武山下的正時金鑽鳳梨">
-  <meta property="og:description" content="屏東高樹契作超過 100 公頃，TGAP 產銷履歷、ISO 22000、426 項農藥零檢出。鮮果、果乾零售與企業採購歡迎洽詢。">
+  <meta property="og:title" content="綠地花漾｜大武山下的正時金鑽鳳梨" data-i18n-content="meta.ogtitle">
+  <meta property="og:description" content="屏東高樹鳳梨種植面積超過 100 公頃，TGAP 產銷履歷、ISO22000、426 項農藥零檢出。鮮果、果乾零售與企業採購歡迎洽詢。" data-i18n-content="meta.ogdesc">
   <meta property="og:url" content="https://tseng27.github.io/greenland-flora-v1/">
   <meta property="og:image" content="https://tseng27.github.io/greenland-flora-v1/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,10 +44,10 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" as="image" href="images/hero-farmer.webp" type="image/webp">
 
-  <!-- 字體：中文標題 Noto Serif TC、英文小標 Cormorant Garamond、內文 Noto Sans TC -->
+  <!-- 字體：中文標題 Noto Serif TC、英文小標 Cormorant Garamond、內文 Noto Sans TC；日文版另用 Noto Sans/Serif JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
@@ -425,7 +441,7 @@
       .doc-slot { aspect-ratio: 16 / 7; }
       .contact-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 1080px) {
       .menu-btn { display: block; }
       .nav-links {
         position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
@@ -442,6 +458,8 @@
       .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
       .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @media (max-width: 820px) {
 
       .hero { padding-top: 64px; }
       .hero-grid { grid-template-columns: 1fr; min-height: 0; }
@@ -475,6 +493,215 @@
       .stat-label { margin-top: 0; }
       .doc-slot { aspect-ratio: 4 / 3; }
     }
+  
+
+    /* =========================================================
+       15. v1.4 新增：語言切換、多語字型、官網補齊內容
+       ========================================================= */
+    /* --- 語言切換（中／日／EN 圓形按鈕） --- */
+    .nav-right { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 28px); }
+    .lang { display: flex; align-items: center; gap: 6px; }
+    .lang button {
+      position: relative; width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--hair); background: rgba(255, 255, 255, .6); color: var(--ink);
+      font: 500 .82rem/1 var(--sans); letter-spacing: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: background-color .3s var(--ease), border-color .3s var(--ease), transform .2s var(--ease);
+    }
+    .lang button::after { content: ""; position: absolute; inset: -4px; }   /* 放大點擊範圍 */
+    .lang button:hover { border-color: var(--lime); }
+    .lang button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .lang button:active { transform: scale(.93); }
+
+    /* --- 日文／英文字型與字距（中文版的寬字距在拉丁字母、假名上會太鬆） --- */
+    html[lang="ja"] { --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
+    html:not([lang^="zh"]) body { letter-spacing: .01em; line-height: 1.8; overflow-wrap: break-word; }
+    html:not([lang^="zh"]) :is(h1, h2, h3, h4, .brand-name, .btn, .nav-links a, .points b, .stat-label, .text-link, .product-cat, summary, .motto, .who li b, .contact-row .v) { letter-spacing: .03em; }
+    html:not([lang^="zh"]) .hero h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.25; }
+    html:not([lang^="zh"]) .motto { font-size: clamp(1.5rem, 3.6vw, 2.6rem); line-height: 1.4; }
+    html:not([lang^="zh"]) .nw { white-space: normal !important; }
+    html:not([lang^="zh"]) .nav-links a:not(.btn) { font-size: .9rem; }
+    html:not([lang^="zh"]) .steps h3 { font-size: 1.05rem; letter-spacing: .02em; }
+    html:not([lang^="zh"]) .label { letter-spacing: .2em; }
+    html[lang="en"] .sec-head .sub, html[lang="en"] .hero .sub { font-size: 1.02rem; }
+
+    /* --- 導覽列：項目變多，平板以下收成漢堡選單 --- */
+    .nav-links { gap: clamp(6px, 1.4vw, 22px); }
+
+    /* --- 品牌故事：成立年份 --- */
+    .est { margin-top: 30px; font-family: var(--latin); font-size: 1.05rem; letter-spacing: .16em; color: var(--gold-text); }
+    details.more p + p { margin-top: 12px; }
+
+    /* --- 生產流程：兩條流程＋官方照片 --- */
+    .flow + .flow { margin-top: clamp(72px, 9vw, 120px); }
+    .flow-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0 0 40px; font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: var(--ink); letter-spacing: .08em; line-height: 1.4; }
+    .flow-title .count { font-family: var(--latin); font-size: 1rem; letter-spacing: .2em; color: var(--gold-text); text-transform: uppercase; }
+    .steps li .ic { display: block; width: 44px; height: auto; margin-bottom: 14px; }
+    .steps.s8 { grid-template-columns: repeat(8, 1fr); }
+    .steps.s8 li { padding-right: 12px; }
+    .photo-row { display: grid; gap: clamp(12px, 2vw, 24px); margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+    .photo-row.c3 { grid-template-columns: repeat(3, 1fr); }
+    .photo-row.c4 { grid-template-columns: repeat(4, 1fr); }
+    .photo-row figure { margin: 0; }
+    .photo-row .frame { aspect-ratio: 4 / 3; }
+    .photo-row figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); letter-spacing: .06em; line-height: 1.6; }
+
+    /* --- 產品：官方全系列 --- */
+    .range { margin-top: clamp(72px, 9vw, 120px); }
+    .range-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: end; padding-top: 28px; border-top: 1px solid var(--hair); margin-bottom: 32px; }
+    .range-head .latin { display: block; margin-bottom: 6px; font-family: var(--latin); font-size: .95rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-text); }
+    .range-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+    .range-head p { justify-self: end; max-width: 520px; color: var(--muted); font-weight: 300; font-size: .98rem; }
+    .range-banner { margin: 0 0 clamp(28px, 4vw, 44px); aspect-ratio: 21 / 8; }
+    .range-banner img { object-position: 50% 45%; }
+    .item-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3.4vw, 44px) clamp(16px, 2.4vw, 32px); }
+    .item .frame { aspect-ratio: 1 / 1; }
+    .item h4 { margin: 16px 0 4px; font-family: var(--serif); font-weight: 500; font-size: 1.12rem; letter-spacing: .1em; color: var(--ink); line-height: 1.4; }
+    .item p { color: var(--muted); font-size: .95rem; font-weight: 300; line-height: 1.8; }
+    .products-sub { margin: 0 0 24px; font-family: var(--latin); font-size: 1rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-text); }
+
+    /* --- 品質：官方圓章與說明 --- */
+    .lead { max-width: 760px; color: var(--text); font-weight: 300; opacity: .9; margin: 0 0 clamp(40px, 5vw, 64px); }
+    .assure { margin-top: clamp(56px, 7vw, 96px); padding-top: 32px; border-top: 1px solid var(--hair); }
+    .assure h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+    .assure .lead { margin: 14px 0 0; }
+    .badges { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+    .badges li { text-align: center; }
+    .badges img { width: min(120px, 100%); aspect-ratio: 1; margin: 0 auto 14px; }
+    .badges span { display: block; font-size: .95rem; line-height: 1.6; color: var(--ink); }
+
+    /* --- 經營理念：照片＋四項堅持 --- */
+    .philosophy { text-align: left; }
+    .philosophy .label { justify-content: flex-start; }
+    .philosophy .label::after { display: none; }
+    .philosophy .sub { margin: 24px 0 0; max-width: none; }
+    .phil-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+    .phil-media { aspect-ratio: 1 / 1; }
+    .phil-media img { object-position: 58% 50%; }
+    .spirit { margin-top: 18px; font-family: var(--serif); letter-spacing: .1em; color: var(--muted); font-size: 1.05rem; }
+    .pledge { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+    .pledge li { padding: 18px 8px; text-align: center; border-left: 1px solid var(--hair); font-family: var(--serif); color: var(--ink); letter-spacing: .14em; line-height: 1.3; }
+    .pledge li:first-child { border-left: 0; }
+    .pledge small { display: block; margin-top: 6px; font-family: var(--latin); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); }
+
+    .footer-grid ul { columns: 2; column-gap: 24px; }
+
+    /* --- 最新消息 --- */
+    .news-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 4vw, 56px) clamp(20px, 3vw, 40px); }
+    .ncard { display: flex; flex-direction: column; border-top: 1px solid var(--hair); padding-top: 20px; }
+    .ncard .frame { aspect-ratio: 3 / 2; }
+    .ncard .date { margin: 18px 0 6px; font-family: var(--latin); font-size: 1.05rem; letter-spacing: .14em; color: var(--gold-text); }
+    .ncard h3 { font-size: 1.15rem; letter-spacing: .05em; line-height: 1.5; }
+    .ncard p { margin-top: 10px; color: var(--muted); font-size: .95rem; font-weight: 300; }
+    .ncard .text-link { margin-top: auto; align-self: flex-start; }
+    .ncard .tail { margin-top: auto; padding-top: 8px; }
+    .news-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .news-more .frame { aspect-ratio: 3 / 2; }
+
+    /* --- 媒體報導 --- */
+    .media-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 24px; }
+    .mcard { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+    .mcard .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--hair); background: #eef2de; }
+    .mcard .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .mcard .thumb::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+      background: rgba(47, 61, 11, .7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M18 14l15 9-15 9z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat;
+      transition: background-color .3s var(--ease), transform .3s var(--ease);
+    }
+    .mcard:hover .thumb img, .mcard:focus-visible .thumb img { transform: scale(1.05); }
+    .mcard:hover .thumb::after { background-color: var(--ink); transform: scale(1.08); }
+    .mcard .src { margin-top: 12px; min-height: 1.5em; font-family: var(--serif); font-size: .92rem; letter-spacing: .1em; color: var(--gold-text); line-height: 1.5; }
+    .mcard h3 { margin-top: 2px; font-size: 1.02rem; font-weight: 500; letter-spacing: .03em; line-height: 1.6; transition: color .3s; }
+    .mcard:hover h3 { color: var(--gold-text); }
+    .more-note { margin-top: 40px; color: var(--muted); font-size: .95rem; font-weight: 300; }
+
+    /* --- 聯絡：Email、傳真、表單 --- */
+    .contact-row .v { overflow-wrap: anywhere; }
+    .cform { margin-top: 48px; border: 1px solid var(--hair); padding: clamp(24px, 3.4vw, 40px); }
+    .cform h3 { font-size: 1.3rem; letter-spacing: .1em; }
+    .cform .fl { display: grid; gap: 6px; margin-top: 18px; }
+    .cform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .cform label { font-size: .95rem; letter-spacing: .06em; color: var(--ink); }
+    .cform label i { font-style: normal; color: var(--gold-text); margin-left: 2px; }
+    .cform input, .cform textarea { width: 100%; font: inherit; font-size: 1rem; letter-spacing: .02em; padding: 12px 14px; border: 1px solid var(--hair); border-radius: 0; background: #fff; color: var(--text); }
+    .cform textarea { min-height: 140px; resize: vertical; }
+    .cform input:focus, .cform textarea:focus { outline: 2px solid var(--lime); outline-offset: 1px; border-color: var(--lime); }
+    .cform .note { margin-top: 14px; font-size: .9rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+    .cform .btn { margin-top: 22px; width: 100%; justify-content: space-between; }
+    .inquiry { position: sticky; top: 92px; }
+
+    /* =========================================================
+       16. v1.4 RWD
+       ========================================================= */
+    @media (max-width: 1180px) {
+      /* 八步驟時間軸較寬，提早改為直向 */
+      .steps.s8 { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--hair); margin-left: 4px; }
+      .steps.s8 li { padding: 0 48px 28px 28px; }
+      .steps.s8 li::before, .steps.s8 li:last-child::after { top: 9px; left: -5px; }
+      .steps.s8::after { top: 0; bottom: 0; left: -1px; right: auto; width: 1px; height: auto; transform-origin: top; }
+      .js .steps.s8::after { transform: scaleY(0); }
+      .js .steps.s8.in::after { transform: scaleY(1); }
+      .steps.s8 .no { display: inline; margin-right: 12px; }
+      .steps.s8 h3 { display: inline; }
+      .steps.s8 li .ic { position: absolute; right: 0; top: 0; width: 30px; margin: 0; }
+    }
+    @media (max-width: 1080px) {
+      .item-grid { grid-template-columns: repeat(3, 1fr); }
+      .media-grid { grid-template-columns: repeat(3, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .inquiry { position: static; }
+    }
+    @media (max-width: 1024px) {
+      .steps li { padding-right: 48px; }
+      .steps li .ic { position: absolute; right: 0; top: 0; width: 30px; margin: 0; }
+      .photo-row.c4 { grid-template-columns: repeat(2, 1fr); }
+      .phil-grid { grid-template-columns: 1fr; }
+      .phil-media { aspect-ratio: 4 / 3; }
+      .badges { grid-template-columns: repeat(3, 1fr); }
+      .range-banner { aspect-ratio: 16 / 7; }
+    }
+    @media (max-width: 820px) {
+      .range-head { grid-template-columns: 1fr; gap: 12px; }
+      .range-head p { justify-self: start; font-size: 1rem; }
+      .item-grid { grid-template-columns: repeat(2, 1fr); }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+      .cform .two { grid-template-columns: 1fr; }
+      .footer-grid ul { columns: 1; }
+    }
+    @media (max-width: 700px) {
+      /* 手機：照片列改為可左右滑動 */
+      .photo-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; -webkit-overflow-scrolling: touch; }
+      .photo-row figure { flex: 0 0 78%; scroll-snap-align: center; }
+      .news-grid { grid-template-columns: 1fr; }
+      .pledge { grid-template-columns: repeat(2, 1fr); }
+      .pledge li:nth-child(3) { border-left: 0; }
+      .pledge li:nth-child(n+3) { border-top: 1px solid var(--hair); }
+      .badges { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+      .badges li:last-child { grid-column: 1 / -1; }
+      .item-grid { grid-template-columns: 1fr; gap: 28px; }
+      .item { display: grid; grid-template-columns: 112px 1fr; gap: 0 16px; align-items: start; }
+      .item .frame { grid-row: span 2; }
+      .item h4 { margin-top: 0; }
+      .badges span, .hero-place, .doc-slot { font-size: 1rem; }
+      .item p, .ncard p, .range-head p, .lead, .more-note, .cform .note, .cform label { font-size: 1rem; }
+      .media-grid { grid-template-columns: 1fr; gap: 24px; }
+      .mcard { display: grid; grid-template-columns: 136px 1fr; gap: 0 16px; align-items: start; }
+      .mcard .thumb { grid-row: span 2; }
+      .mcard .thumb::after { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+      .mcard .src { margin-top: 0; }
+      .mcard h3 { font-size: 1rem; }
+      .range-banner { aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 480px) {
+      .nav-right { gap: 6px; }
+      .lang { gap: 5px; }
+      .lang button { width: 34px; height: 34px; font-size: .78rem; }
+      .menu-btn { width: 44px; }
+      .brand { gap: 10px; }
+      .brand-name { font-size: 1rem; letter-spacing: .1em; }
+      .brand-name small { display: none; }
+      html:not([lang^="zh"]) .brand-name { letter-spacing: .02em; font-size: .98rem; }
+    }
   </style>
 </head>
 <body>
@@ -483,20 +710,28 @@
   <!-- ===================== 導覽列 ===================== -->
   <header class="nav" id="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="綠地花漾 GreenLand Flora 回到頁首">
+      <a class="brand" href="#top" aria-label="綠地花漾 GreenLand Flora 回到頁首" data-i18n-aria-label="nav.brandaria">
         <img src="images/logo.svg" alt="" width="26" height="46">
-        <span class="brand-name">綠地花漾<small>GreenLand Flora</small></span>
+        <span data-i18n="nav.brand" class="brand-name">綠地花漾<small>GreenLand Flora</small></span>
       </a>
-      <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-      <nav aria-label="主選單">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#story">品牌故事</a></li>
-          <li><a href="#products">主打產品</a></li>
-          <li><a href="#quality">品質把關</a></li>
-          <li><a href="#philosophy">經營理念</a></li>
-          <li><a class="btn btn-solid" href="#contact">訂購／洽詢</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="主選單" data-i18n-aria-label="nav.aria">
+          <ul class="nav-links" id="navLinks">
+          <li><a data-i18n="nav.about" href="#story">關於綠地</a></li>
+          <li><a data-i18n="nav.products" href="#products">產品介紹</a></li>
+          <li><a data-i18n="nav.quality" href="#quality">品質把關</a></li>
+          <li><a data-i18n="nav.news" href="#news">最新消息</a></li>
+          <li><a data-i18n="nav.media" href="#media">媒體報導</a></li>
+          <li><a data-i18n="nav.contact" class="btn btn-solid" href="#contact">聯絡我們</a></li>
+          </ul>
+        </nav>
+        <div class="lang" role="group" aria-label="語言切換" data-i18n-aria-label="nav.langaria">
+          <button type="button" data-lang="zh" lang="zh-Hant" aria-label="中文（繁體）" aria-pressed="true">中</button>
+          <button type="button" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false">日</button>
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button class="menu-btn" aria-label="開啟選單" data-i18n-aria-label="nav.menuopen" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
@@ -506,188 +741,528 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-meta reveal">Gaoshu, Pingtung</p>
-          <h1 id="hero-title" class="reveal" style="--d:.1s">大武山下的<br><span class="gold">正時</span>金鑽鳳梨</h1>
-          <p class="sub reveal" style="--d:.2s">綠地花漾由高樹農友組成生產合作社，以計畫性契作守護超過 100 公頃鳳梨田，把南國陽光種成外銷日本的好味道。</p>
+          <h1 data-i18n="hero.h1" class="reveal" id="hero-title" style="--d:.1s">大武山下的<br><span class="gold">正時</span>金鑽鳳梨</h1>
+          <p data-i18n="hero.sub" class="sub reveal" style="--d:.2s">綠地花漾由高樹農友組成生產合作社，以計畫性契作守護超過 100 公頃鳳梨田，把南國陽光種成外銷日本的好味道。</p>
           <div class="hero-actions reveal" style="--d:.3s">
-            <a class="btn btn-solid" href="#contact">訂購／洽詢<span class="arrow" aria-hidden="true"></span></a>
-            <a class="btn" href="#story">了解我們</a>
+            <a class="btn btn-solid" href="#contact"><span data-i18n="hero.cta1">訂購／洽詢</span><span class="arrow" aria-hidden="true"></span></a>
+            <a data-i18n="hero.cta2" class="btn" href="#story">了解我們</a>
           </div>
-          <p class="hero-place reveal" style="--d:.4s">屏東縣高樹鄉・大武山與隘寮溪畔</p>
+          <p data-i18n="hero.place" class="hero-place reveal" style="--d:.4s">屏東縣高樹鄉・大武山與隘寮溪畔</p>
         </div>
         <div class="hero-media">
-          <img src="images/hero-farmer.webp" alt="綠地合作社農友身穿綠色圍裙，手捧金鑽鳳梨" width="1600" height="1033" fetchpriority="high">
+          <img src="images/hero-farmer.webp" alt="綠地合作社農友身穿綠色圍裙，手捧金鑽鳳梨" data-i18n-alt="hero.alt" width="1600" height="1033" fetchpriority="high">
         </div>
       </div>
-      <a class="scroll-cue" href="#stats" aria-label="往下捲動">SCROLL</a>
+      <a class="scroll-cue" href="#stats" aria-label="往下捲動" data-i18n-aria-label="hero.cue">SCROLL</a>
     </section>
 
-    <!-- ===================== 核心數據（深色） ===================== -->
-    <section class="lime" id="stats" aria-label="核心數據" style="padding-block: clamp(56px, 7vw, 96px)">
+    <!-- ===================== 核心數據 ===================== -->
+    <section class="lime" id="stats" aria-label="核心數據" data-i18n-aria-label="stats.aria" style="padding-block: clamp(56px, 7vw, 96px)">
       <div class="wrap stats-grid">
-        <div class="stat reveal"><div class="stat-num">100<small>+ 公頃</small></div><div class="stat-label">計畫性契作面積</div><p class="stat-desc">與高樹在地農友契作，價格不隨市場漲跌，保障農民與客戶。</p></div>
-        <div class="stat reveal" style="--d:.1s"><div class="stat-num">426<small>項</small></div><div class="stat-label">農藥零檢出</div><p class="stat-desc">農產品檢驗報告：426 項農藥定量分析零檢出。</p></div>
-        <div class="stat reveal" style="--d:.2s"><div class="stat-num">TGAP</div><div class="stat-label">產銷履歷</div><p class="stat-desc">鳳梨果品通過產銷履歷驗證，從田間到包裝可追溯。</p></div>
-        <div class="stat reveal" style="--d:.3s"><div class="stat-num">ISO<small>22000</small></div><div class="stat-label">食品安全管理認證</div><p class="stat-desc">鮮果包裝廠導入國際食品安全管理系統。</p></div>
+        <div class="stat reveal"><div class="stat-num">100<small data-i18n="stats.1.unit">+ 公頃</small></div><div data-i18n="stats.1.l" class="stat-label">計畫性契作面積</div><p data-i18n="stats.1.d" class="stat-desc">與高樹在地農友契作，價格不隨市場漲跌，保障農民與客戶。</p></div>
+        <div class="stat reveal" style="--d:.1s"><div class="stat-num">426<small data-i18n="stats.2.unit">項</small></div><div data-i18n="stats.2.l" class="stat-label">農藥零檢出</div><p data-i18n="stats.2.d" class="stat-desc">農產品檢驗報告：426 項農藥定量分析零檢出。</p></div>
+        <div class="stat reveal" style="--d:.2s"><div class="stat-num">TGAP</div><div data-i18n="stats.3.l" class="stat-label">產銷履歷</div><p data-i18n="stats.3.d" class="stat-desc">鳳梨果品通過產銷履歷驗證，從田間到包裝可追溯。</p></div>
+        <div class="stat reveal" style="--d:.3s"><div class="stat-num">ISO<small>22000</small></div><div data-i18n="stats.4.l" class="stat-label">食品安全管理認證</div><p data-i18n="stats.4.d" class="stat-desc">包裝廠通過 ISO22000:2005 認證。</p></div>
       </div>
     </section>
 
-    <!-- ===================== 品牌故事 ===================== -->
+    <!-- ===================== 關於綠地：品牌故事 ===================== -->
     <section class="section" id="story" aria-labelledby="story-title">
       <div class="wrap story-grid">
         <div class="frame story-media reveal-img">
-          <img src="images/story-field.webp" alt="大武山下高樹鄉的金鑽鳳梨田，晨光灑在一行行鳳梨植株上" width="1200" height="900" loading="lazy">
+          <img src="images/story-field.webp" alt="大武山下高樹鄉的金鑽鳳梨田，晨光灑在一行行鳳梨植株上" data-i18n-alt="story.alt" width="1200" height="900" loading="lazy">
         </div>
         <div>
           <p class="label reveal">01<i>Our Story</i></p>
-          <h2 class="h2 reveal" id="story-title" style="--d:.1s">從一顆鳳梨，<br>到一個合作社</h2>
-          <p class="sub reveal" style="--d:.2s">大武山與隘寮溪環繞的高樹，孕育出肉質細嫩、香氣濃郁的金鑽鳳梨。</p>
+          <h2 data-i18n="story.h2" class="h2 reveal" id="story-title" style="--d:.1s">從一顆鳳梨，<br>到一個合作社</h2>
+          <p data-i18n="story.sub" class="sub reveal" style="--d:.2s">大武山與隘寮溪環繞的高樹，孕育出肉質細嫩、香氣濃郁的金鑽鳳梨。</p>
+          <p data-i18n="story.est" class="est reveal" style="--d:.25s">2005 年 8 月成立・屏東縣高樹鄉</p>
           <ul class="points reveal" style="--d:.3s">
-            <li><span class="n">i.</span><div><b>計畫性契作</b><span>輔導農友認識土壤、合理化施肥與病蟲害預防。</span></div></li>
-            <li><span class="n">ii.</span><div><b>TGAP 產銷履歷</b><span>從種植到包裝都有紀錄、可以追溯。</span></div></li>
-            <li><span class="n">iii.</span><div><b>國內通路與外銷日本</b><span>供應國內大型通路，也將高樹鳳梨外銷到日本。</span></div></li>
+            <li><span class="n">i.</span><div><b data-i18n="story.p1.t">計畫性契作</b><span data-i18n="story.p1.d">輔導農友認識土壤、合理化施肥與病蟲害預防。</span></div></li>
+            <li><span class="n">ii.</span><div><b data-i18n="story.p2.t">TGAP 產銷履歷</b><span data-i18n="story.p2.d">從種植到包裝都有紀錄、可以追溯。</span></div></li>
+            <li><span class="n">iii.</span><div><b data-i18n="story.p3.t">國內通路與外銷</b><span data-i18n="story.p3.d">供應國內大型通路，也將高樹鳳梨外銷到日本、中國大陸等海外市場。</span></div></li>
           </ul>
           <details class="more reveal" style="--d:.35s">
-            <summary><span class="pm" aria-hidden="true"></span>閱讀完整故事</summary>
-            <p>綠地合作社位於有「陽光南國」之稱的屏東縣高樹鄉，四周環繞大武山與隘寮溪。富饒的水土與充足日照，孕育出肉質細嫩、香氣濃郁的金鑽鳳梨。</p>
-            <p>我們輔導農友認識土壤特性、合理化施肥與病蟲害預防，並推動計畫性契作與 TGAP 產銷履歷制度。除了供應國內大型通路，也將高樹鳳梨外銷到日本。</p>
+            <summary><span class="pm" aria-hidden="true"></span><span data-i18n="story.more">閱讀完整故事</span></summary>
+            <p data-i18n="about.p1">綠地合作社位於有陽光南國之稱的屏東縣高樹鄉，於2005年8月成立，主要生產鳳梨鮮果和相關加工製品，耕作環境富饒，四周圍繞大武山與隘寮溪，鳳梨種植面積超過100公頃，經由日月薰陶蘊育出優質美味的果物。綠地合作社推動TGAP產銷履歷作業制度，積極輔導農民認識土壤特性、進行合理化施肥、病蟲害預防等管理流程，以安全、健康理念生產高品質農產品，實踐「農人之道、孕育有時、採收正時」的耕種精神。</p>
+            <p data-i18n="about.p2">農產品項多元，為國內外市場供應季節時令水果。近年延伸果乾副產品，同時積極接洽食品烘焙、餐廳等相關業者，透過異業合作建立多元產品策略，為綠地體系創造更高附加價值。</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 生產流程（淺二階） ===================== -->
-    <section class="section tone" aria-labelledby="process-title">
+    <!-- ===================== 生產過程：生產流程＋鮮果集貨包裝流程 ===================== -->
+    <section class="section tone" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">02<i>From Field to You</i></p><h2 class="h2 reveal" id="process-title" style="--d:.1s">鳳梨生產流程</h2></div>
-          <p class="sub reveal" style="--d:.2s">從整地到採收，六個步驟順著節氣進行。</p>
+          <div><p class="label reveal">02<i>From Field to You</i></p><h2 data-i18n="proc.h2" class="h2 reveal" id="process-title" style="--d:.1s">生產過程</h2></div>
+          <p data-i18n="proc.sub" class="sub reveal" style="--d:.2s">從整地到採收的六個步驟，順著節氣進行；採收後再經八道集貨包裝流程出貨。</p>
         </div>
-        <ol class="steps" aria-label="鳳梨生產六步驟">
-          <li style="--i:0"><span class="no"></span><h3>耙田整地</h3></li>
-          <li style="--i:1"><span class="no"></span><h3>育苗栽種</h3></li>
-          <li style="--i:2"><span class="no"></span><h3>合理化施肥</h3></li>
-          <li style="--i:3"><span class="no"></span><h3>產期調節</h3></li>
-          <li style="--i:4"><span class="no"></span><h3>套袋防曬</h3></li>
-          <li style="--i:5"><span class="no"></span><h3>正時採收</h3></li>
-        </ol>
+        <div class="flow">
+          <p class="flow-title reveal"><span data-i18n="proc.t1">鳳梨生產流程</span><span data-i18n="proc.c1" class="count">6 個步驟</span></p>
+          <ol class="steps" aria-label="鳳梨生產六步驟" data-i18n-aria-label="proc.aria6">
+          <li style="--i:0"><img class="ic" src="images/step-1-1.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.1">耙田整地</h3></li>
+          <li style="--i:1"><img class="ic" src="images/step-1-2.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.2">育苗栽種</h3></li>
+          <li style="--i:2"><img class="ic" src="images/step-1-3.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.3">合理化施肥</h3></li>
+          <li style="--i:3"><img class="ic" src="images/step-1-4.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.4">產期調節</h3></li>
+          <li style="--i:4"><img class="ic" src="images/step-1-5.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.5">套袋防曬</h3></li>
+          <li style="--i:5"><img class="ic" src="images/step-1-6.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s6.6">正時採收</h3></li>
+          </ol>
+          <div class="photo-row c4">
+            <figure class="reveal"><div class="frame"><img src="images/about-field.webp" alt="大武山下整齊排列的鳳梨田" data-i18n-alt="ph.field" width="1400" height="1155" loading="lazy"></div></figure>
+            <figure class="reveal"><div class="frame"><img src="images/field-closeup.webp" alt="鳳梨田近照，一株株鳳梨植株在晴空下生長" data-i18n-alt="ph.closeup" width="1400" height="930" loading="lazy"></div></figure>
+            <figure class="reveal"><div class="frame"><img src="images/about-harvest-1.webp" alt="農友在鳳梨田裡採收鳳梨" data-i18n-alt="ph.harvest1" width="1200" height="832" loading="lazy"></div></figure>
+            <figure class="reveal"><div class="frame"><img src="images/about-harvest-2.webp" alt="農友在大武山下的鳳梨田採收" data-i18n-alt="ph.harvest2" width="1200" height="899" loading="lazy"></div></figure>
+          </div>
+        </div>
+        <div class="flow">
+          <p class="flow-title reveal"><span data-i18n="proc.t2">鮮果集貨包裝流程</span><span data-i18n="proc.c2" class="count">8 個步驟</span></p>
+          <ol class="steps s8" aria-label="鮮果集貨包裝八步驟" data-i18n-aria-label="proc.aria8">
+          <li style="--i:0"><img class="ic" src="images/step-2-1.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.1">田間採樣</h3></li>
+          <li style="--i:1"><img class="ic" src="images/step-2-2.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.2">採收集貨</h3></li>
+          <li style="--i:2"><img class="ic" src="images/step-2-3.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.3">運送進廠</h3></li>
+          <li style="--i:3"><img class="ic" src="images/step-2-4.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.4">果體清潔</h3></li>
+          <li style="--i:4"><img class="ic" src="images/step-2-5.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.5">分級包裝</h3></li>
+          <li style="--i:5"><img class="ic" src="images/step-2-6.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.6">棧板作業</h3></li>
+          <li style="--i:6"><img class="ic" src="images/step-2-7.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.7">冷藏預冷</h3></li>
+          <li style="--i:7"><img class="ic" src="images/step-2-8.webp" alt="" width="126" height="193" loading="lazy"><span class="no"></span><h3 data-i18n="proc.s8.8">貨櫃出貨</h3></li>
+          </ol>
+          <div class="photo-row c3">
+            <figure class="reveal"><div class="frame"><img src="images/about-packing.webp" alt="包裝廠的分級包裝作業，鳳梨沿著輸送帶前進" data-i18n-alt="ph.packing" width="1400" height="933" loading="lazy"></div></figure>
+            <figure class="reveal"><div class="frame"><img src="images/packing-pallets.webp" alt="堆疊在棧板上、準備出貨的鳳梨紙箱" data-i18n-alt="ph.pallets" width="1280" height="853" loading="lazy"></div></figure>
+            <figure class="reveal"><div class="frame"><img src="images/news-japan-container.webp" alt="貨櫃出貨：2017 年外銷日本第一櫃的裝櫃現場" data-i18n-alt="ph.container" width="576" height="384" loading="lazy"></div></figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== 主打產品 ===================== -->
+    <!-- ===================== 產品介紹 ===================== -->
     <section class="section" id="products" aria-labelledby="products-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">03<i>Signature Products</i></p><h2 class="h2 reveal" id="products-title" style="--d:.1s">主打產品</h2></div>
-          <p class="sub reveal" style="--d:.2s">從新鮮採收的金鑽鳳梨，到低溫烘焙、封存原味的果乾，每一樣都來自高樹的土地。</p>
+          <div><p class="label reveal">03<i>Products</i></p><h2 data-i18n="prod.h2" class="h2 reveal" id="products-title" style="--d:.1s">產品介紹</h2></div>
+          <p data-i18n="prod.sub" class="sub reveal" style="--d:.2s">以高樹金鑽鳳梨為主力，另有多種季節時令水果與果乾。</p>
         </div>
+        <p data-i18n="prod.sig" class="products-sub reveal">主打產品</p>
         <div class="products-grid">
           <article class="product">
-            <div class="frame reveal-img"><img src="images/p-fresh.webp" alt="高樹金鑽鳳梨鮮果" width="800" height="1000" loading="lazy"></div>
+            <div class="frame reveal-img"><img src="images/p-fresh.webp" alt="高樹金鑽鳳梨鮮果" data-i18n-alt="prod.1.alt" width="800" height="1000" loading="lazy"></div>
             <div class="product-body reveal" style="--d:.1s">
               <span class="product-cat">Fresh Fruit</span>
-              <h3>高樹金鑽鳳梨鮮果</h3>
-              <p>肉質細嫩、香氣濃郁、甜度高。依節氣正時採收，經分級包裝與冷藏預冷後出貨，是合作社外銷日本的主力商品。</p>
-              <ul class="tags"><li>外銷日本</li><li>TGAP 產銷履歷</li><li>不用生長激素</li></ul>
-              <div class="product-foot"><span class="spec">規格／產季 <span class="todo">（待補）</span></span><a class="text-link" href="#contact">洽詢鮮果</a></div>
+              <h3 data-i18n="prod.1.h">高樹金鑽鳳梨鮮果</h3>
+              <p data-i18n="prod.1.p">肉質細嫩、香氣濃郁、甜度高。依節氣正時採收，經分級包裝與冷藏預冷後出貨，是合作社外銷日本的主力商品。</p>
+              <ul class="tags"><li><span data-i18n="prod.1.t1">外銷日本</span></li><li><span data-i18n="prod.1.t2">TGAP 產銷履歷</span></li><li><span data-i18n="prod.1.t3">不用生長激素</span></li></ul>
+              <div class="product-foot"><span class="spec"><span data-i18n="prod.spec1">規格／產季</span> <span data-i18n="todo" class="todo">（待補）</span></span><a data-i18n="prod.askf" class="text-link" href="#contact">洽詢鮮果</a></div>
             </div>
           </article>
           <article class="product">
-            <div class="frame reveal-img" style="--d:.1s"><img src="images/p-dried.webp" alt="整顆切片的厚切鳳梨果乾" width="800" height="1000" loading="lazy"></div>
+            <div class="frame reveal-img" style="--d:.1s"><img src="images/p-dried.webp" alt="整顆切片的厚切鳳梨果乾" data-i18n-alt="prod.2.alt" width="800" height="1000" loading="lazy"></div>
             <div class="product-body reveal" style="--d:.2s">
               <span class="product-cat">Dried Pineapple</span>
-              <h3>厚切鳳梨果乾</h3>
-              <p>嚴選高樹金鑽鳳梨，整顆切片後低溫烘焙，把鳳梨原味封存在每一片裡，口感紮實、自然鮮甜。</p>
-              <ul class="tags"><li>整顆切片</li><li>低溫烘焙</li><li>不添加人工化學香料</li></ul>
-              <div class="product-foot"><span class="spec">規格／價格 <span class="todo">（待補）</span></span><a class="text-link" href="#contact">洽詢果乾</a></div>
+              <h3 data-i18n="prod.2.h">厚切鳳梨果乾</h3>
+              <p data-i18n="prod.2.p">嚴選高樹金鑽鳳梨，整顆切片後低溫烘焙，把鳳梨原味封存在每一片裡，口感紮實、自然鮮甜。</p>
+              <ul class="tags"><li><span data-i18n="prod.2.t1">整顆切片</span></li><li><span data-i18n="prod.2.t2">低溫烘焙</span></li><li><span data-i18n="prod.2.t3">不添加人工化學香料</span></li></ul>
+              <div class="product-foot"><span class="spec"><span data-i18n="prod.spec2">規格／價格</span> <span data-i18n="todo" class="todo">（待補）</span></span><a data-i18n="prod.askd" class="text-link" href="#contact">洽詢果乾</a></div>
             </div>
           </article>
           <article class="product">
-            <div class="frame reveal-img" style="--d:.2s"><img src="images/p-dragon.webp" alt="元氣紅龍果乾" width="800" height="1000" loading="lazy"></div>
+            <div class="frame reveal-img" style="--d:.2s"><img src="images/p-dragon.webp" alt="元氣紅龍果乾" data-i18n-alt="prod.3.alt" width="800" height="1000" loading="lazy"></div>
             <div class="product-body reveal" style="--d:.3s">
               <span class="product-cat">Dried Dragon Fruit</span>
-              <h3>元氣紅龍果乾</h3>
-              <p>清甜的紅龍果切片烘製，色澤鮮紅、富含花青素，是辦公、讀書時補充元氣的天然點心。</p>
-              <ul class="tags"><li>天然花青素</li><li>果乾系列</li></ul>
-              <div class="product-foot"><span class="spec">規格／價格 <span class="todo">（待補）</span></span><a class="text-link" href="#contact">洽詢果乾</a></div>
+              <h3 data-i18n="prod.3.h">元氣紅龍果乾</h3>
+              <p data-i18n="prod.3.p">清甜的紅龍果切片烘製，色澤鮮紅、富含花青素，是辦公、讀書時補充元氣的天然點心。</p>
+              <ul class="tags"><li><span data-i18n="prod.3.t1">天然花青素</span></li><li><span data-i18n="prod.3.t2">果乾系列</span></li></ul>
+              <div class="product-foot"><span class="spec"><span data-i18n="prod.spec2">規格／價格</span> <span data-i18n="todo" class="todo">（待補）</span></span><a data-i18n="prod.askd" class="text-link" href="#contact">洽詢果乾</a></div>
             </div>
           </article>
+        </div>
+
+        <div class="range" id="fresh-fruits">
+          <div class="range-head reveal"><div><span class="latin">Fresh Fruits</span><h3 data-i18n="prod.fresh.h">鮮果類</h3></div><p data-i18n="prod.fresh.p">農產品項多元，為國內外市場供應季節時令水果。</p></div>
+          <div class="frame range-banner reveal-img"><img src="images/products-slices.webp" alt="切片的金鑽鳳梨與鳳梨果肉，擺放在白色桌面上" data-i18n-alt="prod.ban1" width="1600" height="688" loading="lazy"></div>
+          <ul class="item-grid">
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-pineapple.webp" alt="金鑽鳳梨" data-i18n-alt="fresh.1.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.1.n">金鑽鳳梨</h4>
+            <p data-i18n="fresh.1.d">肉質細嫩、香氣濃郁、甜度高，口感風味佳。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-native-pineapple.webp" alt="土鳳梨" data-i18n-alt="fresh.2.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.2.n">土鳳梨</h4>
+            <p data-i18n="fresh.2.d">口味偏酸，果肉纖維稍粗，適合搭配健康料理。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-dragon-fruit.webp" alt="紅龍果" data-i18n-alt="fresh.3.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.3.n">紅龍果</h4>
+            <p data-i18n="fresh.3.d">果實內外鮮紅，味道香甜、口感絕佳，豐富的水溶性纖維，讓腸胃更順暢！</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-pomelo.webp" alt="文旦柚" data-i18n-alt="fresh.4.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.4.n">文旦柚</h4>
+            <p data-i18n="fresh.4.d">果皮淡黃綠色，果肉微甜、柔軟多汁，具多種健康好處，是秋季人氣商品！</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-red-pomelo.webp" alt="紅文旦" data-i18n-alt="fresh.5.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.5.n">紅文旦</h4>
+            <p data-i18n="fresh.5.d">果實呈洋梨形，果肉鮮紅色，口感細嫩，嚐起來微酸回甘，富抗氧化物質。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-grapefruit.webp" alt="葡萄柚" data-i18n-alt="fresh.6.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.6.n">葡萄柚</h4>
+            <p data-i18n="fresh.6.d">果實皮薄多汁，味酸甘口，高纖低熱量，富維他命C，是養顏美容的聖品！</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-lemon.webp" alt="檸檬" data-i18n-alt="fresh.7.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.7.n">檸檬</h4>
+            <p data-i18n="fresh.7.d">翠綠外皮，散發清新氣息，富含豐富維他命Ｃ，加入冰開水中更是絕妙滋味。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/fresh-jujube.webp" alt="蜜棗" data-i18n-alt="fresh.8.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="fresh.8.n">蜜棗</h4>
+            <p data-i18n="fresh.8.d">鮮綠光滑，果肉甜脆雪白，富含鉀，能維持體內酸鹼平衡，為最佳餐後水果。</p>
+          </li>
+          </ul>
+        </div>
+
+        <div class="range" id="dried-fruits">
+          <div class="range-head reveal"><div><span class="latin">Dried Fruits</span><h3 data-i18n="prod.dried.h">果乾類</h3></div><p data-i18n="prod.dried.p">近年延伸果乾副產品，同時積極接洽食品烘焙、餐廳等相關業者，透過異業合作建立多元產品策略，為綠地體系創造更高附加價值。</p></div>
+          <div class="frame range-banner reveal-img"><img src="images/dried-line.webp" alt="果乾工廠的輸送帶上整齊排列的鳳梨切片，工作人員正在處理" data-i18n-alt="prod.ban2" width="1400" height="933" loading="lazy"></div>
+          <ul class="item-grid">
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-greenland-pineapple.webp" alt="綠地花漾" data-i18n-alt="dried.1.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.1.n">綠地花漾</h4>
+            <p data-i18n="dried.1.d">嚴選高樹金鑽鳳梨，整顆切片製作，將鳳梨原味封存，充滿新鮮健康能量。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-golden-pineapple.webp" alt="金鑽鳳梨乾" data-i18n-alt="dried.2.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.2.n">金鑽鳳梨乾</h4>
+            <p data-i18n="dried.2.d">香氣濃郁，口感紮實，自然鮮甜，適合悠閒午後時光。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-mango.webp" alt="香甜芒果乾" data-i18n-alt="dried.3.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.3.n">香甜芒果乾</h4>
+            <p data-i18n="dried.3.d">低溫烘烤過後的果肉酸甜美味，富有嚼勁，風味極佳！</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-apple.webp" alt="微笑蘋果乾" data-i18n-alt="dried.4.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.4.n">微笑蘋果乾</h4>
+            <p data-i18n="dried.4.d">保有蘋果原始的酸、甜、香，每一口都是天然的享受！</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-lemon.webp" alt="清香檸檬乾" data-i18n-alt="dried.5.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.5.n">清香檸檬乾</h4>
+            <p data-i18n="dried.5.d">微酸爽口的全天然檸檬果乾，散發出迷人的酸甜香氣。</p>
+          </li>
+          <li class="item reveal">
+            <div class="frame"><img src="images/dried-dragon-fruit.webp" alt="元氣紅龍果乾" data-i18n-alt="dried.6.alt" width="640" height="640" loading="lazy"></div>
+            <h4 data-i18n="dried.6.n">元氣紅龍果乾</h4>
+            <p data-i18n="dried.6.d">清甜紅龍果乾，含豐富花青素，每一片都是營養精華！</p>
+          </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 品質把關（深色） ===================== -->
+    <!-- ===================== 品質把關 ===================== -->
     <section class="section mist" id="quality" aria-labelledby="quality-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">04<i>Quality Assurance</i></p><h2 class="h2 reveal" id="quality-title" style="--d:.1s">層層把關，處處用心</h2></div>
-          <p class="sub reveal" style="--d:.2s">從土壤、灌溉水到包裝廠，用公開的檢驗與認證，讓每一顆鳳梨都能安心入口。</p>
+          <div><p class="label reveal">04<i>Quality Assurance</i></p><h2 data-i18n="qual.h2" class="h2 reveal" id="quality-title" style="--d:.1s">層層把關，處處用心</h2></div>
+          <p data-i18n="qual.sub" class="sub reveal" style="--d:.2s">從土壤、灌溉水到包裝廠，用公開的檢驗與認證，讓每一顆鳳梨都能安心入口。</p>
         </div>
+        <p data-i18n="qual.lead" class="lead reveal">綠地誠心嚴選、品質把關，確保合作農友了解土壤養分、肥料使用、病蟲害管理等種植知識，檢驗灌溉水源及土壤重金屬，以最好的種植環境，才能通過TGAP產銷履歷認證、ISO22000:2005認證、達到農藥零檢出的最佳品質。</p>
         <div class="cert-grid">
           <article class="cert reveal">
-            <div class="cert-mark">426<small>項零檢出</small></div>
-            <h3>426 項農藥零檢出</h3>
-            <p>農產品送驗 426 項農藥定量分析，結果零檢出。</p>
+            <div class="cert-mark">426<small data-i18n="qual.c1.u">項零檢出</small></div>
+            <h3 data-i18n="qual.c1.h">426 項農藥零檢出</h3>
+            <p data-i18n="qual.c1.p">農產品送驗 426 項農藥定量分析，結果零檢出。</p>
             <!-- 放檢驗報告：把下面 div 換成 <img src="images/report-426.webp" alt="426 項農藥檢驗報告" loading="lazy"> -->
-            <div class="doc-slot">檢驗報告圖片<br><span class="todo">（待補）</span></div>
+            <div class="doc-slot"><span data-i18n="qual.c1.doc">檢驗報告圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
           </article>
           <article class="cert reveal" style="--d:.12s">
             <div class="cert-mark">TGAP</div>
-            <h3>TGAP 產銷履歷</h3>
-            <p>記錄種植、施肥、採收等流程，鳳梨果品通過產銷履歷驗證。</p>
-            <div class="doc-slot">產銷履歷證書圖片<br><span class="todo">（待補）</span></div>
+            <h3 data-i18n="qual.c2.h">TGAP 產銷履歷</h3>
+            <p data-i18n="qual.c2.p">記錄種植、施肥、採收等流程，鳳梨果品通過產銷履歷驗證。</p>
+            <div class="doc-slot"><span data-i18n="qual.c2.doc">產銷履歷證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
           </article>
           <article class="cert reveal" style="--d:.24s">
             <div class="cert-mark">ISO<small>22000</small></div>
-            <h3>ISO 22000 包裝廠</h3>
-            <p>鮮果集貨、分級、冷藏預冷到貨櫃出貨，皆依食品安全管理系統作業。</p>
-            <div class="doc-slot">ISO 22000 證書圖片<br><span class="todo">（待補）</span></div>
+            <h3 data-i18n="qual.c3.h">ISO22000:2005 包裝廠</h3>
+            <p data-i18n="qual.c3.p">包裝廠通過 ISO22000:2005 食品安全管理系統認證。</p>
+            <div class="doc-slot"><span data-i18n="qual.c3.doc">ISO22000 證書圖片</span><br><span data-i18n="todo" class="todo">（待補）</span></div>
           </article>
         </div>
-        <p class="cert-note reveal">另外，種植過程不使用生長激素，並檢驗灌溉水與土壤重金屬。</p>
-      </div>
-    </section>
-
-    <!-- ===================== 經營理念（淺二階） ===================== -->
-    <section class="section tone philosophy" id="philosophy" aria-labelledby="philosophy-title">
-      <div class="wrap">
-        <p class="label reveal">05<i>Philosophy</i></p>
-        <h2 class="sr-only" id="philosophy-title">我們的經營理念</h2>
-        <p class="motto reveal" style="--d:.1s"><span class="nw">農人之道</span>・<span class="nw">孕育<em>有時</em></span>・<span class="nw">採收<em>正時</em></span></p>
-        <p class="sub reveal" style="--d:.2s">順著土地與節氣的脈絡，在對的時間種下、在對的時間採收，提供最「正時」的優良農產。</p>
-        <div class="values">
-          <div class="value reveal"><h3>計畫性契作</h3><p>推動契作的計畫性生產，不因市場價格漲跌影響農民與客戶權益。</p></div>
-          <div class="value reveal" style="--d:.1s"><h3>安全健康</h3><p>不使用生長激素，副產品加工不添加人工化學香料。</p></div>
-          <div class="value reveal" style="--d:.2s"><h3>在地共好</h3><p>輔導農友精進種植知識，為高樹農業創造更高附加價值。</p></div>
+        <p data-i18n="qual.note" class="cert-note reveal">綠地鳳梨保證符合時令，種植過程不用生長激素，副產品加工過程不添加人工化學香料。</p>
+        <div class="assure">
+          <h3 data-i18n="assure.h">品質保證</h3>
+          <p data-i18n="assure.lead" class="lead">綠地生產合作社，誠心嚴選品質把關，提供農民最好的種植環境及銷售通路，並給消費者最佳產品品質。綠地生產，即是安心信賴的保證。</p>
+          <ul class="badges">
+          <li class="reveal" style="--d:.0s"><img src="images/badge-1.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.1">包裝廠ISO22000認證</span></li>
+          <li class="reveal" style="--d:.1s"><img src="images/badge-2.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.2">農產品檢驗報告 – 426項農藥定量分析零檢出</span></li>
+          <li class="reveal" style="--d:.2s"><img src="images/badge-3.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.3">農產品土壤 – 重金屬報告</span></li>
+          <li class="reveal" style="--d:.3s"><img src="images/badge-4.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.4">農產品灌溉水 – 重金屬報告</span></li>
+          <li class="reveal" style="--d:.4s"><img src="images/badge-5.svg" alt="" width="164" height="164" loading="lazy"><span data-i18n="badge.5">鳳梨果品產銷履歷認證</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 訂購與洽詢 ===================== -->
+    <!-- ===================== 經營理念 ===================== -->
+    <section class="section tone philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap">
+        <div class="phil-grid">
+          <div class="frame phil-media reveal-img"><img src="images/farmer-pineapple.webp" alt="綠地合作社農友在田間抱著剛採收的金鑽鳳梨" data-i18n-alt="phil.alt" width="1200" height="856" loading="lazy"></div>
+          <div class="phil-text">
+            <p class="label reveal">05<i>Philosophy</i></p>
+            <h2 data-i18n="phil.h2" class="sr-only" id="philosophy-title">我們的經營理念</h2>
+            <p data-i18n="phil.motto" class="motto reveal" style="--d:.1s"><span class="nw">四季<em>有時</em></span>　<span class="nw">採收<em>正時</em></span></p>
+            <p data-i18n="phil.spirit" class="spirit reveal" style="--d:.15s">耕種精神：「農人之道、孕育有時、採收正時」</p>
+            <p data-i18n="phil.sub" class="sub reveal" style="--d:.2s">隨著土地、節氣的脈絡運行，孕育「正時」的鳳梨。改變從種植鳳梨起家的綠地農友思維，推動契作的計劃性生產，不因市場價格漲跌，影響客戶與農民權益，不使用生長激素，秉持安全、健康、幸福、責任的生產堅持，提供您最正時的優良農產。</p>
+            <ul class="pledge reveal" style="--d:.25s"><li><span data-i18n="pledge.1">安全</span><small>Safety</small></li><li><span data-i18n="pledge.2">健康</span><small>Health</small></li><li><span data-i18n="pledge.3">幸福</span><small>Happiness</small></li><li><span data-i18n="pledge.4">責任</span><small>Responsibility</small></li></ul>
+          </div>
+        </div>
+        <div class="values">
+          <div class="value reveal"><h3 data-i18n="phil.v1.h">計畫性契作</h3><p data-i18n="phil.v1.p">推動契作的計畫性生產，不因市場價格漲跌影響農民與客戶權益。</p></div>
+          <div class="value reveal" style="--d:.1s"><h3 data-i18n="phil.v2.h">安全健康</h3><p data-i18n="phil.v2.p">不使用生長激素，副產品加工不添加人工化學香料。</p></div>
+          <div class="value reveal" style="--d:.2s"><h3 data-i18n="phil.v3.h">在地共好</h3><p data-i18n="phil.v3.p">輔導農友認識土壤、施肥與病蟲害管理，並透過異業合作為綠地體系創造更高附加價值。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 最新消息 ===================== -->
+    <section class="section tone" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="label reveal">06<i>News</i></p><h2 data-i18n="news.h2" class="h2 reveal" id="news-title" style="--d:.1s">最新消息</h2></div>
+          <p data-i18n="news.sub" class="sub reveal" style="--d:.2s">合作社的外銷里程碑、獲獎紀錄與媒體動態。</p>
+        </div>
+        <ul class="news-grid">
+          <li class="ncard reveal">
+            <div class="frame"><img src="images/news-oda-nana.webp" alt="織田奈那 from台湾！　走近台灣鳳梨的秘密" data-i18n-alt="news.oda.alt" width="576" height="337" loading="lazy"></div>
+            <p data-i18n="news.oda.date" class="date">2023（日期待核）</p>
+            <h3 data-i18n="news.oda.h">【織田奈那 from台湾！】</h3>
+            <p data-i18n="news.oda.p">走近台灣鳳梨的秘密！</p>
+            <div class="tail"><a class="text-link" href="https://youtu.be/cDDBOHkYhIo" target="_blank" rel="noopener" data-i18n="news.link">前往報導</a></div>
+          </li>
+          <li class="ncard reveal" style="--d:.1s">
+            <div class="frame"><img src="images/news-canada-airfreight.webp" alt="空運外銷加拿大記者會現場，人們手持鳳梨與蓮霧" data-i18n-alt="news.canada.alt" width="576" height="384" loading="lazy"></div>
+            <p data-i18n="news.canada.date" class="date">2021/3/24</p>
+            <h3 data-i18n="news.canada.h">屏東鳳梨蓮霧坐飛機 空運外銷加拿大</h3>
+            <p data-i18n="news.canada.p">屏東縣政府2021年3月24日在高樹鄉綠地合作社舉辦「2021屏東鳳梨、蓮霧空運外銷加拿大記者會」，以500箱鳳梨及120公斤蓮霧空運外銷鋪貨至加拿大超市，拓展屏東果品外銷通路。</p>
+            <div class="tail"><a class="text-link" href="https://www.epochtimes.com/b5/21/3/24/n12832788.htm" target="_blank" rel="noopener" data-i18n="news.link">前往報導</a></div>
+          </li>
+          <li class="ncard reveal" style="--d:.2s">
+            <div class="frame"><img src="images/news-export-start.webp" alt="包裝場內堆滿即將外銷的鳳梨" data-i18n-alt="news.export.alt" width="576" height="384" loading="lazy"></div>
+            <p data-i18n="news.export.date" class="date">2018（日期待核）</p>
+            <h3 data-i18n="news.export.h">屏東鳳梨啟動外銷</h3>
+            <p data-i18n="news.export.p">屏東鳳梨啟動外銷 今年還要試銷中東</p>
+            <div class="tail"><a class="text-link" href="https://udn.com/news/story/7327/3044073" target="_blank" rel="noopener" data-i18n="news.link">前往報導</a></div>
+          </li>
+          <li class="ncard reveal">
+            <div class="frame"><img src="images/news-japan-container.webp" alt="裝載外銷日本第一櫃的貨車與包裝廠" data-i18n-alt="news.japan.alt" width="576" height="384" loading="lazy"></div><div class="news-more"><div class="frame"><img src="images/news-japan-boxes.webp" alt="外銷日本的鳳梨紙箱特寫" data-i18n-alt="news.japan.x1" width="900" height="581" loading="lazy"></div></div>
+            <p data-i18n="news.japan.date" class="date">2017/2/15</p>
+            <h3 data-i18n="news.japan.h">綠地外銷日本第一櫃</h3>
+            <p data-i18n="news.japan.p">綠地外銷日本第一櫃</p>
+            
+          </li>
+          <li class="ncard reveal" style="--d:.1s">
+            <div class="frame"><img src="images/news-china-container.webp" alt="裝載外銷大陸第一櫃的貨車與包裝廠" data-i18n-alt="news.china.alt" width="576" height="384" loading="lazy"></div><div class="news-more"><div class="frame"><img src="images/packing-pallets.webp" alt="堆疊在棧板上的外銷鳳梨紙箱" data-i18n-alt="news.china.x1" width="900" height="581" loading="lazy"></div></div>
+            <p data-i18n="news.china.date" class="date">2017/2/9</p>
+            <h3 data-i18n="news.china.h">綠地外銷大陸第一櫃</h3>
+            <p data-i18n="news.china.p">綠地外銷大陸第一櫃</p>
+            
+          </li>
+          <li class="ncard reveal" style="--d:.2s">
+            <div class="frame"><img src="images/news-carrefour-trophy.webp" alt="綠地獲頒的 2016 年家樂福嚴選合作夥伴獎座" data-i18n-alt="news.carrefour.alt" width="900" height="581" loading="lazy"></div>
+            <p data-i18n="news.carrefour.date" class="date">2016</p>
+            <h3 data-i18n="news.carrefour.h">家樂福嚴選合作夥伴</h3>
+            <p data-i18n="news.carrefour.p">綠地榮獲2016年家樂福嚴選合作夥伴之獎座</p>
+            
+          </li>
+          <li class="ncard reveal">
+            <div class="frame"><img src="images/news-kaohsiung-show.webp" alt="展覽現場，綠地代表手持鳳梨接受專訪" data-i18n-alt="news.kaohsiung.alt" width="576" height="384" loading="lazy"></div>
+            <p data-i18n="news.kaohsiung.date" class="date">2016/11/10–12</p>
+            <h3 data-i18n="news.kaohsiung.h">高雄國際蔬果展</h3>
+            <p data-i18n="news.kaohsiung.p">專訪台灣屏東綠地農合社--百果園信賴的鳳梨供貨商</p>
+            <div class="tail"><a class="text-link" href="http://mp.weixin.qq.com/s/D1vpgUCrvQjLKKTmziVgbg" target="_blank" rel="noopener" data-i18n="news.link">前往報導</a></div>
+          </li>
+          <li class="ncard reveal" style="--d:.1s">
+            <div class="frame"><img src="images/news-oisix-medal.webp" alt="刻有鳳梨圖樣的 OISIX 農家銅賞獎牌" data-i18n-alt="news.oisix2015.alt" width="900" height="581" loading="lazy"></div><div class="news-more"><div class="frame"><img src="images/news-oisix-cert.webp" alt="OISIX 農家銅賞的獎狀" data-i18n-alt="news.oisix15.x1" width="900" height="581" loading="lazy"></div><div class="frame"><img src="images/news-oisix-medal-2.webp" alt="OISIX 農家銅賞的獎牌" data-i18n-alt="news.oisix15.x2" width="900" height="581" loading="lazy"></div></div>
+            <p data-i18n="news.oisix2015.date" class="date">2015/3/14</p>
+            <h3 data-i18n="news.oisix2015.h">OISIX 農家銅賞</h3>
+            <p data-i18n="news.oisix2015.p">綠地榮獲OISIX-農家銅賞</p>
+            
+          </li>
+          <li class="ncard reveal" style="--d:.2s">
+            <div class="frame"><img src="images/news-oisix-kichijoji.webp" alt="OISIX 吉祥店顧客喜愛農家獎狀" data-i18n-alt="news.oisix2014.alt" width="900" height="581" loading="lazy"></div>
+            <p data-i18n="news.oisix2014.date" class="date">2014/3/4</p>
+            <h3 data-i18n="news.oisix2014.h">OISIX 吉祥店顧客喜愛農家</h3>
+            <p data-i18n="news.oisix2014.p">綠地榮獲OISIX-吉祥店顧客喜愛農家</p>
+            
+          </li>
+          <li class="ncard reveal">
+            
+            <p data-i18n="news.tokyo.date" class="date">2014/3/4–7</p>
+            <h3 data-i18n="news.tokyo.h">2014 東京食品展參展</h3>
+            <p data-i18n="news.tokyo.p">綠地合作社參加 2014 東京食品展，感謝所有在展會上給予高度評價的朋友。綠地會繼續努力！</p>
+            
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 媒體報導 ===================== -->
+    <section class="section" id="media" aria-labelledby="media-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="label reveal">07<i>Media</i></p><h2 data-i18n="media.h2" class="h2 reveal" id="media-title" style="--d:.1s">媒體報導</h2></div>
+          <p data-i18n="media.sub" class="sub reveal" style="--d:.2s">電視新聞與影片專訪，認識高樹鳳梨與綠地合作社的故事。</p>
+        </div>
+        <ul class="media-grid">
+          <li class="reveal">
+            <a class="mcard" href="https://youtu.be/cDDBOHkYhIo" target="_blank" rel="noopener" aria-label="【織田奈那 from台湾！】走近台灣鳳梨的秘密！（開新視窗觀看）" data-i18n-aria-label="media.oda.aria">
+              <div class="thumb"><img src="images/news-oda-nana.webp" alt="影片縮圖：【織田奈那 from台湾！】走近台灣鳳梨的秘密！" data-i18n-alt="media.oda.alt" width="576" height="337" loading="lazy"></div>
+              <span class="src"></span>
+              <h3 data-i18n="media.oda.h">【織田奈那 from台湾！】走近台灣鳳梨的秘密！</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=jRKjqoLBMKI&amp;t=29s" target="_blank" rel="noopener" aria-label="綠地合作社-雙語介紹（開新視窗觀看）" data-i18n-aria-label="media.bilingual.aria">
+              <div class="thumb"><img src="images/media-01.webp" alt="影片縮圖：綠地合作社-雙語介紹" data-i18n-alt="media.bilingual.alt" width="432" height="324" loading="lazy"></div>
+              <span class="src"></span>
+              <h3 data-i18n="media.bilingual.h">綠地合作社-雙語介紹</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.2s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=-m_ybYOCX28" target="_blank" rel="noopener" aria-label="家樂福嚴選生鮮-郭智偉金鑽鳳梨（開新視窗觀看）" data-i18n-aria-label="media.carrefour.aria">
+              <div class="thumb"><img src="images/media-02.webp" alt="影片縮圖：家樂福嚴選生鮮-郭智偉金鑽鳳梨" data-i18n-alt="media.carrefour.alt" width="576" height="310" loading="lazy"></div>
+              <span class="src"></span>
+              <h3 data-i18n="media.carrefour.h">家樂福嚴選生鮮-郭智偉金鑽鳳梨</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.3s">
+            <a class="mcard" href="https://udn.com/news/story/7327/3044073" target="_blank" rel="noopener" aria-label="屏東鳳梨啟動外銷 今年還要試銷中東（開新視窗觀看）" data-i18n-aria-label="media.udn.aria">
+              <div class="thumb"><img src="images/media-03.webp" alt="影片縮圖：屏東鳳梨啟動外銷 今年還要試銷中東" data-i18n-alt="media.udn.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.udn.src" class="src">聯合新聞網</span>
+              <h3 data-i18n="media.udn.h">屏東鳳梨啟動外銷 今年還要試銷中東</h3>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="mcard" href="https://www.youtube.com/watch?v=CzpfL7A3wIo" target="_blank" rel="noopener" aria-label="鳳梨小農的翻身仗，銷中日年賣四千萬（開新視窗觀看）" data-i18n-aria-label="media.era.aria">
+              <div class="thumb"><img src="images/media-04.webp" alt="影片縮圖：鳳梨小農的翻身仗，銷中日年賣四千萬" data-i18n-alt="media.era.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.era.src" class="src">年代新聞</span>
+              <h3 data-i18n="media.era.h">鳳梨小農的翻身仗，銷中日年賣四千萬</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=3ujgtwJ3ato" target="_blank" rel="noopener" aria-label="暖冬效應，高樹鳳梨提早啟動外銷（開新視窗觀看）" data-i18n-aria-label="media.pt1.aria">
+              <div class="thumb"><img src="images/media-05.webp" alt="影片縮圖：暖冬效應，高樹鳳梨提早啟動外銷" data-i18n-alt="media.pt1.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.pt1.src" class="src">屏東新聞</span>
+              <h3 data-i18n="media.pt1.h">暖冬效應，高樹鳳梨提早啟動外銷</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.2s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=Af59iZthzDI" target="_blank" rel="noopener" aria-label="鳳梨鍍金，台灣鳳梨外銷盛況（開新視窗觀看）" data-i18n-aria-label="media.hakka1.aria">
+              <div class="thumb"><img src="images/media-06.webp" alt="影片縮圖：鳳梨鍍金，台灣鳳梨外銷盛況" data-i18n-alt="media.hakka1.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.hakka1.src" class="src">客家電視</span>
+              <h3 data-i18n="media.hakka1.h">鳳梨鍍金，台灣鳳梨外銷盛況</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.3s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=CehTAJ4fZ2E&amp;t=8s" target="_blank" rel="noopener" aria-label="栽種幸福之人，郭智偉（開新視窗觀看）" data-i18n-aria-label="media.hakka2.aria">
+              <div class="thumb"><img src="images/media-07.webp" alt="影片縮圖：栽種幸福之人，郭智偉" data-i18n-alt="media.hakka2.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.hakka2.src" class="src">客家電視</span>
+              <h3 data-i18n="media.hakka2.h">栽種幸福之人，郭智偉</h3>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="mcard" href="https://www.youtube.com/watch?v=7-AWbwv1_58" target="_blank" rel="noopener" aria-label="從提皮箱賣鳳梨到鳳梨外銷（開新視窗觀看）" data-i18n-aria-label="media.county.aria">
+              <div class="thumb"><img src="images/media-08.webp" alt="影片縮圖：從提皮箱賣鳳梨到鳳梨外銷" data-i18n-alt="media.county.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.county.src" class="src">屏東縣政府</span>
+              <h3 data-i18n="media.county.h">從提皮箱賣鳳梨到鳳梨外銷</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=b7kV0xSdGQc" target="_blank" rel="noopener" aria-label="青年組農耕特戰隊，外銷鳳梨衝第一（開新視窗觀看）" data-i18n-aria-label="media.pts.aria">
+              <div class="thumb"><img src="images/media-09.webp" alt="影片縮圖：青年組農耕特戰隊，外銷鳳梨衝第一" data-i18n-alt="media.pts.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.pts.src" class="src">公視新聞</span>
+              <h3 data-i18n="media.pts.h">青年組農耕特戰隊，外銷鳳梨衝第一</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.2s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=y5THegUTY10" target="_blank" rel="noopener" aria-label="台灣鳳梨的滋味（開新視窗觀看）" data-i18n-aria-label="media.ebc.aria">
+              <div class="thumb"><img src="images/media-10.webp" alt="影片縮圖：台灣鳳梨的滋味" data-i18n-alt="media.ebc.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.ebc.src" class="src">東森財經新聞</span>
+              <h3 data-i18n="media.ebc.h">台灣鳳梨的滋味</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.3s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=YFmOK2ttoRw&amp;t=12s" target="_blank" rel="noopener" aria-label="鳳梨王子，團結量大，小農變大農的故事（開新視窗觀看）" data-i18n-aria-label="media.s1001.aria">
+              <div class="thumb"><img src="images/media-11.webp" alt="影片縮圖：鳳梨王子，團結量大，小農變大農的故事" data-i18n-alt="media.s1001.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.s1001.src" class="src">台灣1001個故事</span>
+              <h3 data-i18n="media.s1001.h">鳳梨王子，團結量大，小農變大農的故事</h3>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="mcard" href="https://www.youtube.com/watch?v=HmHWBixKEs0" target="_blank" rel="noopener" aria-label="延伸鳳梨市場，高樹果農研發鳳梨乾（開新視窗觀看）" data-i18n-aria-label="media.pt2.aria">
+              <div class="thumb"><img src="images/media-12.webp" alt="影片縮圖：延伸鳳梨市場，高樹果農研發鳳梨乾" data-i18n-alt="media.pt2.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.pt2.src" class="src">屏東新聞</span>
+              <h3 data-i18n="media.pt2.h">延伸鳳梨市場，高樹果農研發鳳梨乾</h3>
+            </a>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <a class="mcard" href="https://www.youtube.com/watch?v=7__4SC9fPA8" target="_blank" rel="noopener" aria-label="外銷中日，高樹鳳梨年銷850噸（開新視窗觀看）" data-i18n-aria-label="media.ftv.aria">
+              <div class="thumb"><img src="images/media-13.webp" alt="影片縮圖：外銷中日，高樹鳳梨年銷850噸" data-i18n-alt="media.ftv.alt" width="576" height="324" loading="lazy"></div>
+              <span data-i18n="media.ftv.src" class="src">民視新聞</span>
+              <h3 data-i18n="media.ftv.h">外銷中日，高樹鳳梨年銷850噸</h3>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 聯絡我們 ===================== -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="sec-head">
-          <div><p class="label reveal">06<i>Contact</i></p><h2 class="h2 reveal" id="contact-title" style="--d:.1s">訂購與洽詢</h2></div>
-          <p class="sub reveal" style="--d:.2s">鮮果、果乾零售或採購合作，歡迎直接來電洽詢。</p>
+          <div><p class="label reveal">08<i>Contact</i></p><h2 data-i18n="contact.h2" class="h2 reveal" id="contact-title" style="--d:.1s">聯絡我們</h2></div>
+          <p data-i18n="contact.sub" class="sub reveal" style="--d:.2s">鮮果、果乾零售或採購合作，歡迎直接來電或來信洽詢。</p>
         </div>
         <div class="contact-grid">
-          <ul class="contact-list reveal">
-            <li><a class="contact-row" href="tel:+88687959272"><span class="k">Tel</span><span class="v">08-795-9272<small>點擊直接撥打</small></span><span class="go" aria-hidden="true">撥打 →</span></a></li>
-            <li><a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E9%AB%98%E6%A8%B9%E9%84%89%E5%8D%97%E8%8F%AF%E6%9D%91%E4%B8%96%E4%B8%80%E8%B7%AF100-5%E8%99%9F" target="_blank" rel="noopener"><span class="k">Address</span><span class="v">90642 屏東縣高樹鄉南華村世一路 100-5 號<small>開啟 Google 地圖</small></span><span class="go" aria-hidden="true">地圖 ↗</span></a></li>
-            <li><div class="contact-row"><span class="k">Mail／Hours</span><span class="v"><span class="todo">Email／營業時間（待補）</span></span><span></span></div></li>
-          </ul>
+          <div>
+            <ul class="contact-list reveal">
+              <li><a class="contact-row" href="tel:+88687959272"><span class="k">Tel</span><span class="v"><span data-i18n="contact.tel">08-795-9272</span><small data-i18n="contact.tel.s">點擊直接撥打</small></span><span data-i18n="contact.tel.g" class="go" aria-hidden="true">撥打 →</span></a></li>
+              <li><div class="contact-row"><span class="k">Fax</span><span class="v"><span data-i18n="contact.fax">(08)795-9273</span></span><span></span></div></li>
+              <li><a class="contact-row" href="mailto:service@greenlandflora.com.tw"><span class="k">Email</span><span class="v">service@greenlandflora.com.tw<small data-i18n="contact.mail.s">點擊寄信</small></span><span data-i18n="contact.mail.g" class="go" aria-hidden="true">寫信 →</span></a></li>
+              <li><a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E9%AB%98%E6%A8%B9%E9%84%89%E5%8D%97%E8%8F%AF%E6%9D%91%E4%B8%96%E4%B8%80%E8%B7%AF100-5%E8%99%9F" target="_blank" rel="noopener"><span class="k">Address</span><span class="v"><span data-i18n="contact.addr">90642 屏東縣高樹鄉南華村世一路 100-5 號</span><small data-i18n="contact.addr.s">開啟 Google 地圖</small></span><span data-i18n="contact.addr.g" class="go" aria-hidden="true">地圖 ↗</span></a></li>
+              <li><div class="contact-row"><span class="k">Hours</span><span class="v"><span data-i18n="contact.hours" class="todo">營業時間（待補）</span></span><span></span></div></li>
+            </ul>
+            <form class="cform reveal" id="contactForm" novalidate>
+              <h3 data-i18n="form.h">聯絡表單</h3>
+              <div class="fl"><label for="f-subject"><span data-i18n="form.subject">主旨</span><i aria-hidden="true">*</i></label><input id="f-subject" name="f-subject" type="text" autocomplete="off" required></div>
+              <div class="two">
+                <div class="fl"><label for="f-name"><span data-i18n="form.name">姓名</span><i aria-hidden="true">*</i></label><input id="f-name" name="f-name" type="text" autocomplete="name" required></div>
+                <div class="fl"><label for="f-mail"><span data-i18n="form.mail">E-mail</span><i aria-hidden="true">*</i></label><input id="f-mail" name="f-mail" type="email" autocomplete="email" required></div>
+              </div>
+              <div class="fl"><label for="f-tel"><span data-i18n="form.tel">電話</span></label><input id="f-tel" name="f-tel" type="tel" autocomplete="tel"></div>
+              <div class="fl"><label for="f-msg"><span data-i18n="form.msg">留言</span><i aria-hidden="true">*</i></label><textarea id="f-msg" name="f-msg" rows="5" required></textarea></div>
+              <button class="btn btn-solid" type="submit"><span data-i18n="form.send">開啟郵件程式送出</span><span class="arrow" aria-hidden="true"></span></button>
+              <p data-i18n="form.note" class="note">按下送出會開啟您的郵件程式，信件寫給 service@greenlandflora.com.tw。本網站不儲存您填寫的資料。</p>
+            </form>
+          </div>
           <aside class="inquiry reveal" style="--d:.15s">
-            <h3>想訂購或合作？</h3>
-            <p>請告訴我們您的需求與數量，我們會盡快回覆。</p>
+            <h3 data-i18n="inq.h">想訂購或合作？</h3>
+            <p data-i18n="inq.p">請告訴我們您的需求與數量，我們會盡快回覆。</p>
             <ul class="who">
-              <li><b>國內消費者</b><span>鮮果與果乾訂購</span></li>
-              <li><b>企業採購</b><span>大量訂購與通路合作</span></li>
-              <li><b>外銷通路</b><span>日本等海外採購洽詢</span></li>
+              <li><b data-i18n="inq.w1.b">國內消費者</b><span data-i18n="inq.w1.s">鮮果與果乾訂購</span></li>
+              <li><b data-i18n="inq.w2.b">企業採購</b><span data-i18n="inq.w2.s">大量訂購與通路合作</span></li>
+              <li><b data-i18n="inq.w3.b">外銷通路</b><span data-i18n="inq.w3.s">日本等海外採購洽詢</span></li>
             </ul>
             <div class="btns">
-              <a class="btn btn-solid" href="tel:+88687959272">立即來電洽詢<span class="arrow" aria-hidden="true"></span></a>
+              <a class="btn btn-solid" href="tel:+88687959272"><span data-i18n="inq.call">立即來電洽詢</span><span class="arrow" aria-hidden="true"></span></a>
               <!-- 拿到連結後：把 href="#" 換成連結，並刪掉 data-pending、is-pending 與「（待補）」 -->
-              <a class="btn is-pending" href="#" data-pending="LINE 官方帳號連結待補">LINE 官方帳號（待補）</a>
-              <a class="btn is-pending" href="#" data-pending="Facebook 粉絲專頁連結待補">Facebook 粉絲專頁（待補）</a>
+              <a class="btn is-pending" href="#" data-pending="line"><span data-i18n="inq.line">LINE 官方帳號（待補）</span></a>
+              <a class="btn is-pending" href="#" data-pending="fb"><span data-i18n="inq.fb">Facebook 粉絲專頁（待補）</span></a>
             </div>
           </aside>
         </div>
@@ -700,49 +1275,782 @@
          ============================================================ -->
   </main>
 
-  <!-- ===================== 頁尾（深色） ===================== -->
+  <!-- ===================== 頁尾 ===================== -->
   <div class="dark">
-    <section class="wrap closing" aria-label="訂購洽詢">
+    <section class="wrap closing" aria-label="訂購洽詢" data-i18n-aria-label="close.aria">
       <p class="label reveal">Order &amp; Inquiry</p>
-      <h2 class="reveal" style="--d:.1s"><span class="nw">來一顆大武山下的</span><span class="nw">正時鳳梨</span></h2>
-      <p class="reveal" style="--d:.2s">訂購、採購與外銷合作，歡迎洽詢。</p>
+      <h2 data-i18n="close.h" class="reveal" style="--d:.1s"><span class="nw">來一顆大武山下的</span><span class="nw">正時鳳梨</span></h2>
+      <p data-i18n="close.p" class="reveal" style="--d:.2s">訂購、採購與外銷合作，歡迎洽詢。</p>
       <div class="hero-actions reveal" style="--d:.3s">
-        <a class="btn btn-solid" href="tel:+88687959272">來電 08-795-9272</a>
-        <a class="btn" href="#contact">訂購／洽詢</a>
+        <a data-i18n="close.call" class="btn btn-solid" href="tel:+88687959272">來電 08-795-9272</a>
+        <a data-i18n="close.cta" class="btn" href="#contact">聯絡我們</a>
       </div>
     </section>
     <footer class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="images/logo.svg" alt="綠地花漾 標誌" width="34" height="58" loading="lazy">
-          <div><h3>綠地花漾｜GreenLand Flora</h3><p>保證責任屏東縣綠地農特產品生產合作社</p><p>農人之道、孕育有時、採收正時</p></div>
+          <img src="images/logo.svg" alt="綠地花漾 標誌" data-i18n-alt="foot.logo" width="34" height="58" loading="lazy">
+          <div><h3 data-i18n="foot.h">綠地花漾｜GreenLand Flora</h3><p data-i18n="foot.coop">保證責任屏東縣綠地農特產品生產合作社</p><p data-i18n="foot.motto">農人之道、孕育有時、採收正時</p></div>
         </div>
         <div>
-          <h3>聯絡方式</h3>
-          <p>90642 屏東縣高樹鄉南華村世一路 100-5 號</p>
-          <a href="tel:+88687959272">08-795-9272</a>
+          <h3 data-i18n="foot.contact">聯絡方式</h3>
+          <p data-i18n="foot.addr">90642 屏東縣高樹鄉南華村世一路 100-5 號</p>
+          <a data-i18n="foot.tel" href="tel:+88687959272">08-795-9272</a>
+          <p data-i18n="foot.fax">FAX：(08)795-9273</p>
+          <a href="mailto:service@greenlandflora.com.tw">service@greenlandflora.com.tw</a>
         </div>
         <div>
-          <h3>網站導覽</h3>
+          <h3 data-i18n="foot.nav">網站導覽</h3>
           <ul>
-            <li><a href="#story">品牌故事</a></li>
-            <li><a href="#products">主打產品</a></li>
-            <li><a href="#quality">品質把關</a></li>
-            <li><a href="#philosophy">經營理念</a></li>
-            <li><a href="#contact">訂購／洽詢</a></li>
+            <li><a data-i18n="nav.about" href="#story">關於綠地</a></li>
+            <li><a data-i18n="foot.proc" href="#process">生產過程</a></li>
+            <li><a data-i18n="foot.phil" href="#philosophy">經營理念</a></li>
+            <li><a data-i18n="nav.products" href="#products">產品介紹</a></li>
+            <li><a data-i18n="nav.quality" href="#quality">品質把關</a></li>
+            <li><a data-i18n="nav.news" href="#news">最新消息</a></li>
+            <li><a data-i18n="nav.media" href="#media">媒體報導</a></li>
+            <li><a data-i18n="nav.contact" href="#contact">聯絡我們</a></li>
           </ul>
         </div>
       </div>
       <div class="copyright">
-        <span>© 綠地花漾 GreenLand Flora｜品牌網站 v1.3</span>
-        <span>屏北高中 智慧綠農科技實驗班 教學示範作品（非官方網站）｜圖片來源：綠地花漾官網 greenlandflora.com.tw</span>
+        <span data-i18n="foot.c1">© 綠地花漾 GreenLand Flora｜品牌網站 v1.4</span>
+        <span data-i18n="foot.c2">屏北高中 智慧綠農科技實驗班 教學示範作品（非官方網站）｜圖片來源：綠地花漾官網 greenlandflora.com.tw</span>
       </div>
     </footer>
   </div>
 
   <div class="toast" role="status" aria-live="polite"></div>
 
+  <!-- 日文、英文翻譯：鍵名對應 HTML 裡的 data-i18n（文字）與 data-i18n-屬性名（alt、aria-label、content）。
+       日文、英文優先採用綠地官網 /jp/、/en/ 的原文；官網沒有的部分為自行翻譯，維護紀錄見 HANDOFF 或 git log。 -->
+  <script type="application/json" id="i18n-data">
+{
+ "ja": {
+  "meta.title": "綠地花漾 GreenLand Flora｜屏東・高樹の金鑽パイナップル生産協同組合",
+  "meta.desc": "綠地花漾｜責任を保証する 屏東緑の農場生産協同組合。2005年8月に屏東・高樹で設立。大武山と隘寮渓のほとりでパイナップルを100ヘクタール超栽培し、TGAP生産販売履歴、ISO22000認証、426項目の農薬ゼロ検出、日本への輸出を実現しています。",
+  "meta.ogtitle": "綠地花漾｜大武山のふもとの、適時収穫の金鑽パイナップル",
+  "meta.ogdesc": "屏東・高樹でパイナップルを100ヘクタール超栽培。TGAP生産販売履歴、ISO22000、426項目の農薬ゼロ検出。生鮮果実・ドライフルーツの小売、法人購入のご相談をお待ちしています。",
+  "nav.brandaria": "綠地花漾 GreenLand Flora ページ先頭へ",
+  "nav.brand": "綠地花漾<small>GreenLand Flora</small>",
+  "nav.aria": "メインメニュー",
+  "nav.menuopen": "メニューを開く",
+  "nav.langaria": "言語切替",
+  "nav.about": "緑地について",
+  "nav.products": "商品について",
+  "nav.quality": "品質保証",
+  "nav.news": "最新情報",
+  "nav.media": "メディア",
+  "nav.contact": "お問い合わせ",
+  "hero.h1": "大武山のふもとで育つ<br><span class=\"gold\">適時</span>収穫の金鑽パイナップル",
+  "hero.sub": "綠地花漾は高樹の農家が集まって設立した生産協同組合です。契約栽培による計画的な生産で100ヘクタールを超えるパイナップル畑を守り、南国の太陽の恵みを、日本へ輸出される味に育てています。",
+  "hero.cta1": "ご注文・お問い合わせ",
+  "hero.cta2": "緑地について",
+  "hero.place": "屏東県高樹郷・大武山と隘寮渓のほとり",
+  "hero.alt": "緑色のエプロンを着た緑地協同組合の農家が、金鑽パイナップルを両手で抱えている",
+  "hero.cue": "下へスクロール",
+  "stats.aria": "主な実績",
+  "stats.1.unit": "+ ヘクタール",
+  "stats.1.l": "計画的な契約栽培面積",
+  "stats.1.d": "高樹の農家と契約栽培を行い、市場価格の上下に左右されず、農家と顧客の権益を守ります。",
+  "stats.2.unit": "項目",
+  "stats.2.l": "農薬ゼロ検出",
+  "stats.2.d": "農産物の検査報告：426項目の農薬定量分析でゼロ検出。",
+  "stats.3.l": "生産販売履歴",
+  "stats.3.d": "パイナップルはTGAP生産販売履歴認証を取得。圃場から包装まで追跡できます。",
+  "stats.4.l": "食品安全マネジメント認証",
+  "stats.4.d": "包装工場ISO22000:2005認証。",
+  "story.alt": "大武山のふもと、高樹郷の金鑽パイナップル畑。朝の光が一列一列の株に降り注ぐ",
+  "story.h2": "一つのパイナップルから、<br>一つの協同組合へ",
+  "story.sub": "大武山と隘寮渓に囲まれた高樹で、きめ細かな果肉と濃厚な香りの金鑽パイナップルが育ちます。",
+  "story.est": "2005年8月設立・屏東県高樹郷",
+  "story.p1.t": "契約栽培による計画的生産",
+  "story.p1.d": "農家に土壌の特性、合理的な施肥、病虫害予防を指導しています。",
+  "story.p2.t": "TGAP生産販売履歴",
+  "story.p2.d": "栽培から包装まで記録が残り、追跡できます。",
+  "story.p3.t": "国内の販路と輸出",
+  "story.p3.d": "国内の大手流通に供給するほか、日本や中国大陸など海外市場にも高樹のパイナップルを輸出しています。",
+  "story.more": "ストーリー全文を読む",
+  "about.p1": "緑地合作社は、太陽の南国と呼ばれる屏東県高樹郷に2005年8月に設立され、主にパイナップルと関連の加工製品を生産しています。耕作環境は大変豊かで、周囲を大武山と隘寮渓に囲まれており、パイナップルの栽培面積は100ヘクタールを超え、素晴らしい環境により良質で美味しい果物が育まれています。また、緑地合作社はTGAP生産販売履歴作業制度を推進しており、農家の土壌特性、合理的な施肥、病虫害予防などの管理プロセスに対する認識の指導を積極的に行っています。安全・健康の理念に基づき高品質の農産物を生産し、「農家のこだわり、季節に合わせた栽培、適時の収穫」という栽培精神を実践しています。",
+  "about.p2": "農産物の項目は多岐にわたり、国内外の市場で旬の果物を供給しています。さらに、近年ではドライフルーツといった副産物の生産を展開すると同時に、食品ベーカリー、レストランなどの関連業者と積極的に話し合いを進めており、異業種提携を通じて多様な商品戦略を構築し、緑地にとって高い付加価値を創造しています。",
+  "proc.aria6": "パイナップル生産の6ステップ",
+  "proc.aria8": "果実の集貨・包装の8ステップ",
+  "ph.field": "大武山を望む、整然と並ぶパイナップル畑",
+  "ph.closeup": "パイナップル畑のクローズアップ。青空の下で育つ株",
+  "ph.harvest1": "パイナップル畑で収穫する農家",
+  "ph.harvest2": "大武山のふもとの畑で収穫する農家",
+  "ph.packing": "包装工場での等級分けと包装。パイナップルがコンベアで運ばれる",
+  "ph.pallets": "パレットに積まれた、出荷前のパイナップルの箱",
+  "ph.container": "コンテナ出荷：2017年、日本向け初コンテナの積み込み",
+  "proc.sub": "耕起から収穫までの6つのステップは節気に沿って進み、収穫後は8つの集貨・包装工程を経て出荷されます。",
+  "proc.h2": "生産プロセス",
+  "proc.t1": "パイナップルの生産プロセス",
+  "proc.t2": "果実の集貨と包装プロセス",
+  "proc.c1": "6 STEPS",
+  "proc.c2": "8 STEPS",
+  "proc.s6.1": "耕起と整地",
+  "proc.s6.2": "育苗と栽培",
+  "proc.s6.3": "合理的な施肥",
+  "proc.s6.4": "生産時期の調節",
+  "proc.s6.5": "袋掛けによる日除け",
+  "proc.s6.6": "適時の収穫",
+  "proc.s8.1": "畑でのサンプリング",
+  "proc.s8.2": "収穫と集貨",
+  "proc.s8.3": "工場へ輸送",
+  "proc.s8.4": "果実の洗浄",
+  "proc.s8.5": "等級分けと包装",
+  "proc.s8.6": "パレット作業",
+  "proc.s8.7": "冷蔵・予冷",
+  "proc.s8.8": "コンテナの出荷",
+  "prod.h2": "商品について",
+  "prod.sub": "高樹の金鑽パイナップルを主力に、旬の果物と各種ドライフルーツを取り揃えています。",
+  "prod.spec1": "規格・収穫時期",
+  "prod.spec2": "規格・価格",
+  "todo": "（未掲載）",
+  "prod.askf": "生鮮果実のお問い合わせ",
+  "prod.askd": "ドライフルーツのお問い合わせ",
+  "prod.1.alt": "高樹の金鑽パイナップル（生鮮）",
+  "prod.1.h": "高樹の金鑽パイナップル（生鮮）",
+  "prod.1.p": "肉質が細かく軟らかで、濃厚な香りと高い甘みが特長です。節気に合わせて適時に収穫し、等級分けと包装、冷蔵・予冷を経て出荷します。日本へ輸出する協同組合の主力商品です。",
+  "prod.2.alt": "1本丸ごとスライスした厚切りドライパイナップル",
+  "prod.2.h": "厚切りドライパイナップル",
+  "prod.2.p": "高樹の金鑽パイナップルを厳選し、丸ごとスライスして低温で焙煎。パイナップル本来の味を一枚一枚に閉じ込め、歯ごたえがあり、自然な甘さです。",
+  "prod.3.alt": "元気ドライドラゴンフルーツ",
+  "prod.3.h": "ドライドラゴンフルーツ",
+  "prod.3.p": "さっぱりと甘いドラゴンフルーツをスライスして乾燥。鮮やかな赤色でアントシアニンが豊富な、仕事や勉強の合間にぴったりの自然なおやつです。",
+  "prod.1.t1": "日本へ輸出",
+  "prod.1.t2": "TGAP生産販売履歴",
+  "prod.1.t3": "成長ホルモン不使用",
+  "prod.2.t1": "丸ごとスライス",
+  "prod.2.t2": "低温焙煎",
+  "prod.2.t3": "人工の合成香料は不使用",
+  "prod.3.t1": "天然のアントシアニン",
+  "prod.3.t2": "ドライフルーツ",
+  "prod.fresh.h": "果物",
+  "prod.dried.h": "乾燥果実",
+  "prod.fresh.p": "農産物の項目は多岐にわたり、国内外の市場で旬の果物を供給しています。",
+  "prod.dried.p": "近年ではドライフルーツといった副産物の生産を展開すると同時に、食品ベーカリー、レストランなどの関連業者と積極的に話し合いを進めており、異業種提携を通じて多様な商品戦略を構築し、緑地にとって高い付加価値を創造しています。",
+  "prod.sig": "主力商品",
+  "prod.ban1": "白い台の上に置かれた、スライスした金鑽パイナップルと果肉",
+  "prod.ban2": "ドライフルーツ工場のコンベア上に整然と並ぶパイナップルのスライスと、作業する従業員",
+  "fresh.1.alt": "金鑽パイナップル",
+  "fresh.1.n": "金鑽パイナップル",
+  "fresh.1.d": "肉質が細かく軟らかで、濃厚な香りを持ち、非常に甘く、素晴らしい食感と風味です。",
+  "fresh.2.alt": "土鳳梨(台湾原産パイナップル)",
+  "fresh.2.n": "土鳳梨(台湾原産パイナップル)",
+  "fresh.2.d": "味はやや酸味があり、果肉は繊維が粗く、健康的な料理との組み合わせに適しています。",
+  "fresh.3.alt": "ドラゴンフルーツ",
+  "fresh.3.n": "ドラゴンフルーツ",
+  "fresh.3.d": "果実の中と外が赤く、味は甘く素晴らしい食感です。また、水溶性食物繊維が豊富で、胃腸の働きをスムーズにしてくれます。",
+  "fresh.4.alt": "文旦",
+  "fresh.4.n": "文旦",
+  "fresh.4.d": "皮は薄黄緑で、果肉はやや甘く、軟らかくジューシーです。健康に良い効果が沢山ある秋の人気商品です。",
+  "fresh.5.alt": "紅文旦",
+  "fresh.5.n": "紅文旦",
+  "fresh.5.d": "果実は洋梨のような形をしており、果肉は赤く、きめ細かく軟らかい口当たりです。味はやや酸っぱい中にほんのり甘さも感じ、抗酸化物質が豊富に含まれています。",
+  "fresh.6.alt": "グレープフルーツ",
+  "fresh.6.n": "グレープフルーツ",
+  "fresh.6.d": "皮が薄くジューシーで、酸味と甘味があり、食物繊維が豊富で低カロリーです。また、ビタミンCも豊富で、美顔と美容にとって最高のフルーツです。",
+  "fresh.7.alt": "レモン",
+  "fresh.7.n": "レモン",
+  "fresh.7.d": "皮は緑色で爽やかな香りが漂います。ビタミンＣが豊富で、冷たい水に入れるとより絶妙な味わいになります。",
+  "fresh.8.alt": "インドナツメ",
+  "fresh.8.n": "インドナツメ",
+  "fresh.8.d": "緑色でつるつるしており、果肉は真っ白で甘くシャキシャキした食感です。カリウムを豊富に含み、体内のペーハーバランスを保つことができ、食後に最適なフルーツです。",
+  "dried.1.alt": "緑地花漾",
+  "dried.1.n": "緑地花漾",
+  "dried.1.d": "高樹金鑽パイナップルを厳選し、1本丸ごとスライスして製造しています。パイナップル本来の味を閉じ込め、新鮮で健康的なエネルギーがたっぷりつまっています。",
+  "dried.2.alt": "金鑽ドライパイナップル",
+  "dried.2.n": "金鑽ドライパイナップル",
+  "dried.2.d": "濃厚な香りで、歯ごたえのある食感、自然の甘さで優雅な午後のひと時にぴったりです。",
+  "dried.3.alt": "ドライマンゴー",
+  "dried.3.n": "ドライマンゴー",
+  "dried.3.d": "低温でローストした果肉は甘酸っぱい美味しさで、歯ごたえがあり、絶妙な風味です。",
+  "dried.4.alt": "ドライアップル",
+  "dried.4.n": "ドライアップル",
+  "dried.4.d": "リンゴ本来の酸味、甘味、香りをそのままに、一口一口自然の美味しさを堪能できます。",
+  "dried.5.alt": "ドライレモン",
+  "dried.5.n": "ドライレモン",
+  "dried.5.d": "やや酸っぱく爽やかな味で、純天然のドライレモンからは魅力的な甘酸っぱい香りが漂います。",
+  "dried.6.alt": "ドライドラゴンフルーツ",
+  "dried.6.n": "ドライドラゴンフルーツ",
+  "dried.6.d": "さっぱりした甘さのドライドラゴンフルーツは、アントシアニンを豊富に含み、一枚一枚が栄養のエキスです。",
+  "qual.h2": "数々の厳格な検査 全てに細心の注意を払う",
+  "qual.sub": "土壌、灌漑水から包装工場まで、検査と認証を通じて、すべてのパイナップルを安心してお召し上がりいただけるようにしています。",
+  "qual.lead": "緑地は厳格な選別、品質検査を行い、提携農家の土壌の養分、肥料の使用、病虫害管理などに対する栽培知識を確保しています。また、灌漑水源及び土壌の重金属検査を行っており、最良の栽培環境であってはじめて、TGAP生産販売履歴認証、ISO22000:2005認証に合格し、農薬ゼロ検出の最高品質を実現することができます。",
+  "qual.c1.u": "項目ゼロ検出",
+  "qual.c1.h": "426項目の農薬ゼロ検出",
+  "qual.c1.p": "農産物の検査報告：426項目の農薬定量分析でゼロ検出。",
+  "qual.c1.doc": "検査報告書の画像",
+  "qual.c2.h": "TGAP生産販売履歴",
+  "qual.c2.p": "栽培・施肥・収穫などの工程を記録し、パイナップルは生産販売履歴認証を取得しています。",
+  "qual.c2.doc": "生産販売履歴認証書の画像",
+  "qual.c3.h": "ISO22000:2005 包装工場",
+  "qual.c3.p": "包装工場は、食品安全マネジメントシステムISO22000:2005の認証を取得しています。",
+  "qual.c3.doc": "ISO22000認証書の画像",
+  "qual.note": "緑地のパイナップルは季節に一致したものであることを保証しており、栽培過程で成長ホルモンを使用せず、副産物の加工過程で人工の合成香料を一切使用しません。",
+  "assure.h": "品質保証",
+  "assure.lead": "安全、健康、幸福、責任の誓いにより、幸せいっぱいの新鮮な果実を育んでいます。緑地の生産はすなわち安心と信頼の保証です。",
+  "badge.1": "包装工場ISO22000:2005認証",
+  "badge.2": "農産物の検査報告-426項目の農薬定量分析ゼロ検出",
+  "badge.3": "農産物の土壌-重金属の報告",
+  "badge.4": "農産物の灌漑水-重金属の報告",
+  "badge.5": "パイナップル(乾燥したものも含む)の生産販売履歴認証",
+  "phil.alt": "収穫したばかりの金鑽パイナップルを抱える緑地協同組合の農家",
+  "phil.h2": "私たちの経営理念",
+  "phil.motto": "<span class=\"nw\">四季に合わせ</span>　<span class=\"nw\">適時に<em>収穫</em></span>",
+  "phil.spirit": "栽培精神：「農家のこだわり、季節に合わせた栽培、適時の収穫」",
+  "phil.sub": "土地、季節の変化とともに、「時宜にかなった」パイナップルを育てています。パイナップルの栽培で事業を始めた緑地の農家の方々の思考を変え、契約栽培による計画的な生産を推進し、市場価格の上がり下がりで顧客と農家の権益に影響を及ぼすことなく、また、成長ホルモンを使用せず、安全、健康、幸福、責任の生産にこだわることで、最も時宜にかなった良質な農産物を提供します。",
+  "pledge.1": "安全",
+  "pledge.2": "健康",
+  "pledge.3": "幸福",
+  "pledge.4": "責任",
+  "phil.v1.h": "契約栽培による計画的生産",
+  "phil.v1.p": "契約栽培による計画的な生産を推進し、市場価格の上がり下がりで農家と顧客の権益に影響を及ぼしません。",
+  "phil.v2.h": "安全・健康",
+  "phil.v2.p": "成長ホルモンを使用せず、副産物の加工に人工の合成香料も使用しません。",
+  "phil.v3.h": "地域とともに",
+  "phil.v3.p": "農家に土壌・施肥・病虫害管理の知識を指導し、異業種提携を通じて緑地に高い付加価値を創造します。",
+  "news.h2": "最新情報",
+  "news.sub": "協同組合の輸出の節目、受賞、メディア掲載のお知らせです。",
+  "news.oda.date": "2023（日付要確認）",
+  "news.oda.alt": "織田奈那さんが台湾パイナップルの産地をレポートする映像",
+  "news.oda.h": "【織田奈那 from台湾！】台湾パイナップルの秘密に迫る！",
+  "news.oda.p": "旅サラダ特別編！生産地レポーター・織田奈那さんが現地の情報をお届けします！",
+  "news.canada.date": "2021/3/24",
+  "news.canada.alt": "空輸輸出記者会見の様子。パイナップルとレンブを手にする人々",
+  "news.canada.h": "屏東のパイナップルとレンブが空の旅へ ― カナダへ空輸",
+  "news.canada.p": "屏東県政府は2021年3月24日、高樹郷の緑地合作社で「2021屏東パイナップル・レンブ カナダ空輸輸出記者会見」を開催。パイナップル500箱とレンブ120キロをカナダのスーパーへ空輸して並べ、屏東産果物の輸出ルートを広げます。",
+  "news.export.date": "2018（日付要確認）",
+  "news.export.alt": "輸出を待つパイナップルが積まれた包装場",
+  "news.export.h": "屏東パイナップル、輸出開始",
+  "news.export.p": "屏東パイナップル、輸出開始 ― 今年は中東への試験販売も",
+  "news.japan.date": "2017/2/15",
+  "news.japan.alt": "日本向け初コンテナを積み込むトラックと包装工場",
+  "news.japan.x1": "日本向けパイナップルの箱のクローズアップ",
+  "news.japan.h": "緑地が日本へ輸出する始めてのコンテナー",
+  "news.japan.p": "日本への輸出がナンバーワン",
+  "news.china.date": "2017/2/9",
+  "news.china.alt": "中国向け初コンテナを積み込むトラックと包装工場",
+  "news.china.x1": "パレットに積まれた輸出用パイナップルの箱",
+  "news.china.h": "緑地が中国へ輸出する初めてのコンテナー",
+  "news.china.p": "中国への輸出がナンバーワン",
+  "news.carrefour.date": "2016",
+  "news.carrefour.alt": "2016年カルフール厳選パートナーのトロフィー",
+  "news.carrefour.h": "2016年カルフール厳選したパートナーのトロフィー",
+  "news.carrefour.p": "緑地が2016年にカルフールが厳選したパートナーのトロフィーを獲得",
+  "news.kaohsiung.date": "2016/11/10–12",
+  "news.kaohsiung.alt": "展示会場で、パイナップルを手にインタビューを受ける緑地の担当者",
+  "news.kaohsiung.h": "高雄国際果実と野菜展示会",
+  "news.kaohsiung.p": "台湾屏東緑地協同組合インタビュー-百果園が信頼するパインナップルサプライヤー",
+  "news.oisix2015.date": "2015/3/14",
+  "news.oisix2015.alt": "パイナップルの図柄が刻まれたOISIX 農家銅賞のメダル",
+  "news.oisix15.x1": "OISIX 農家銅賞の賞状",
+  "news.oisix15.x2": "OISIX 農家銅賞のメダル",
+  "news.oisix2015.h": "OISIX 農家銅賞",
+  "news.oisix2015.p": "緑地がOISIXの農家銅賞を獲得",
+  "news.oisix2014.date": "2014/3/4",
+  "news.oisix2014.alt": "OISIX 吉祥店顧客の愛する農家の賞状",
+  "news.oisix2014.h": "OISIX 吉祥店顧客の愛する農家",
+  "news.oisix2014.p": "緑地がOISIX-吉祥店顧客の愛する農家を獲得",
+  "news.tokyo.date": "2014/3/4–7",
+  "news.tokyo.h": "2014/3/4-7東京食品展出展",
+  "news.tokyo.p": "緑地協同組合が2014東京食品展に出展し、展示会で高い評価を頂いた皆様方に感謝しております。緑地は引き続き頑張っていきたいと思います！",
+  "news.link": "記事・動画を見る",
+  "media.h2": "メディア",
+  "media.sub": "テレビニュースやインタビュー動画で、高樹のパイナップルと緑地協同組合の物語をご覧いただけます。",
+  "media.oda.alt": "動画サムネイル：【織田奈那 from台湾！】台湾パイナップルの秘密に迫る！収穫までに○ヶ月!?品種は○種類!? 生産地からレポート！旅サラダ特別編！",
+  "media.oda.aria": "【織田奈那 from台湾！】台湾パイナップルの秘密に迫る！収穫までに○ヶ月!?品種は○種類!? 生産地からレポート！旅サラダ特別編！（新しいタブで開く）",
+  "media.oda.h": "【織田奈那 from台湾！】台湾パイナップルの秘密に迫る！収穫までに○ヶ月!?品種は○種類!? 生産地からレポート！旅サラダ特別編！",
+  "media.bilingual.alt": "動画サムネイル：緑地合作社 ― バイリンガル紹介",
+  "media.bilingual.aria": "緑地合作社 ― バイリンガル紹介（新しいタブで開く）",
+  "media.bilingual.h": "緑地合作社 ― バイリンガル紹介",
+  "media.carrefour.alt": "動画サムネイル：カルフール厳選生鮮 ― 郭智偉の金鑽パイナップル",
+  "media.carrefour.aria": "カルフール厳選生鮮 ― 郭智偉の金鑽パイナップル（新しいタブで開く）",
+  "media.carrefour.h": "カルフール厳選生鮮 ― 郭智偉の金鑽パイナップル",
+  "media.udn.src": "聯合新聞網（UDN）",
+  "media.udn.alt": "動画サムネイル：屏東パイナップル、輸出開始 ― 今年は中東への試験販売も",
+  "media.udn.aria": "屏東パイナップル、輸出開始 ― 今年は中東への試験販売も（新しいタブで開く）",
+  "media.udn.h": "屏東パイナップル、輸出開始 ― 今年は中東への試験販売も",
+  "media.era.src": "年代ニュース",
+  "media.era.alt": "動画サムネイル：パイナップルの小規模農家の立ち直る戦い、日本と中国への輸出で年間売り上げ4,000万元",
+  "media.era.aria": "パイナップルの小規模農家の立ち直る戦い、日本と中国への輸出で年間売り上げ4,000万元（新しいタブで開く）",
+  "media.era.h": "パイナップルの小規模農家の立ち直る戦い、日本と中国への輸出で年間売り上げ4,000万元",
+  "media.pt1.src": "屏東新聞",
+  "media.pt1.alt": "動画サムネイル：冬温暖化効果で、高樹産のパイナップルの輸出が早まった。",
+  "media.pt1.aria": "冬温暖化効果で、高樹産のパイナップルの輸出が早まった。（新しいタブで開く）",
+  "media.pt1.h": "冬温暖化効果で、高樹産のパイナップルの輸出が早まった。",
+  "media.hakka1.src": "客家テレビ",
+  "media.hakka1.alt": "動画サムネイル：パイナップルがゴルドメッキ、台湾パイナップルの輸出盛況",
+  "media.hakka1.aria": "パイナップルがゴルドメッキ、台湾パイナップルの輸出盛況（新しいタブで開く）",
+  "media.hakka1.h": "パイナップルがゴルドメッキ、台湾パイナップルの輸出盛況",
+  "media.hakka2.src": "客家テレビ",
+  "media.hakka2.alt": "動画サムネイル：幸せを植えつける人、郭智偉",
+  "media.hakka2.aria": "幸せを植えつける人、郭智偉（新しいタブで開く）",
+  "media.hakka2.h": "幸せを植えつける人、郭智偉",
+  "media.county.src": "屏東県庁",
+  "media.county.alt": "動画サムネイル：パイナップルをトランクで引いて販売から、輸出へ",
+  "media.county.aria": "パイナップルをトランクで引いて販売から、輸出へ（新しいタブで開く）",
+  "media.county.h": "パイナップルをトランクで引いて販売から、輸出へ",
+  "media.pts.src": "公視ニュース",
+  "media.pts.alt": "動画サムネイル：青年グループの特別農業チームで、パイナップルの輸出成績をトップに",
+  "media.pts.aria": "青年グループの特別農業チームで、パイナップルの輸出成績をトップに（新しいタブで開く）",
+  "media.pts.h": "青年グループの特別農業チームで、パイナップルの輸出成績をトップに",
+  "media.ebc.src": "東森経済ニュース",
+  "media.ebc.alt": "動画サムネイル：台湾パイナップルの味",
+  "media.ebc.aria": "台湾パイナップルの味（新しいタブで開く）",
+  "media.ebc.h": "台湾パイナップルの味",
+  "media.s1001.src": "台湾1001個ストーリ",
+  "media.s1001.alt": "動画サムネイル：パイナップルプリンス，団結による大きい力、小規模な農家が大規模な農家に変身した物語",
+  "media.s1001.aria": "パイナップルプリンス，団結による大きい力、小規模な農家が大規模な農家に変身した物語（新しいタブで開く）",
+  "media.s1001.h": "パイナップルプリンス，団結による大きい力、小規模な農家が大規模な農家に変身した物語",
+  "media.pt2.src": "屏東新聞",
+  "media.pt2.alt": "動画サムネイル：パイナップルマーケットを広げるように、高樹の農家がドライパイナップルを研究開発した",
+  "media.pt2.aria": "パイナップルマーケットを広げるように、高樹の農家がドライパイナップルを研究開発した（新しいタブで開く）",
+  "media.pt2.h": "パイナップルマーケットを広げるように、高樹の農家がドライパイナップルを研究開発した",
+  "media.ftv.src": "民視ニュース",
+  "media.ftv.alt": "動画サムネイル：中国と日本へ輸出、高樹産パイナップルの年間販売量が850トンに",
+  "media.ftv.aria": "中国と日本へ輸出、高樹産パイナップルの年間販売量が850トンに（新しいタブで開く）",
+  "media.ftv.h": "中国と日本へ輸出、高樹産パイナップルの年間販売量が850トンに",
+  "contact.h2": "お問い合わせ",
+  "contact.sub": "生鮮果実・ドライフルーツの小売、法人購入のご相談は、お電話またはメールでお気軽にどうぞ。",
+  "contact.tel": "+886-8-7959272",
+  "contact.tel.s": "タップして発信",
+  "contact.tel.g": "発信 →",
+  "contact.fax": "+886-8-7959273",
+  "contact.mail.s": "タップしてメール作成",
+  "contact.mail.g": "メール →",
+  "contact.addr": "90642 台湾屏東県高樹郷南華村世一路100-5号",
+  "contact.addr.s": "Googleマップを開く",
+  "contact.addr.g": "地図 ↗",
+  "contact.hours": "営業時間（未掲載）",
+  "inq.h": "ご注文・ご提携をご希望ですか？",
+  "inq.p": "ご希望の内容と数量をお知らせください。できるだけ早くご返信します。",
+  "inq.w1.b": "国内のお客様",
+  "inq.w1.s": "生鮮果実・ドライフルーツのご注文",
+  "inq.w2.b": "法人のお客様",
+  "inq.w2.s": "大口注文・販路でのご提携",
+  "inq.w3.b": "輸出・海外販路",
+  "inq.w3.s": "日本などの海外バイヤーからのお問い合わせ",
+  "inq.call": "今すぐ電話で問い合わせる",
+  "inq.line": "LINE公式アカウント（準備中）",
+  "inq.fb": "Facebookページ（準備中）",
+  "form.h": "お問い合わせフォーム",
+  "form.note": "送信ボタンを押すとメールアプリが開き、service@greenlandflora.com.tw 宛てのメールが作成されます。入力内容はこのサイトには保存されません。",
+  "form.send": "メールアプリで送信",
+  "form.subject": "件名",
+  "form.name": "お名前",
+  "form.mail": "メールアドレス",
+  "form.tel": "電話番号",
+  "form.msg": "メッセージ",
+  "close.h": "<span class=\"nw\">大武山のふもとで育った</span><span class=\"nw\">適時収穫のパイナップルを</span>",
+  "close.p": "ご注文、法人購入、輸出のご相談をお待ちしています。",
+  "close.call": "お電話 +886-8-7959272",
+  "close.cta": "お問い合わせ",
+  "close.aria": "ご注文・お問い合わせ",
+  "foot.logo": "綠地花漾のロゴ",
+  "foot.h": "綠地花漾｜GreenLand Flora",
+  "foot.coop": "責任を保証する 屏東緑の農場生産協同組合",
+  "foot.motto": "農家のこだわり、季節に合わせた栽培、適時の収穫",
+  "foot.contact": "連絡先",
+  "foot.addr": "90642 台湾屏東県高樹郷南華村世一路100-5号",
+  "foot.tel": "+886-8-7959272",
+  "foot.fax": "FAX：+886-8-7959273",
+  "foot.nav": "サイトマップ",
+  "foot.proc": "生産プロセス",
+  "foot.phil": "経営理念",
+  "foot.c1": "© 綠地花漾 GreenLand Flora｜ブランドサイト v1.4",
+  "foot.c2": "屏北高校 スマートグリーン農業科技実験クラス 授業の実習作品（非公式サイト）｜画像提供：綠地花漾公式サイト greenlandflora.com.tw"
+ },
+ "en": {
+  "meta.title": "GreenLand Flora｜Gaoshu Diamond Pineapple Cooperative, Pingtung",
+  "meta.desc": "綠地花漾 GreenLand Flora — Pingtung County Greenland Farmers' Cooperative. Founded in August 2005 in Gaoshu, Pingtung, with more than 100 hectares of pineapples between Dawushan and the Ailiao River. TGAP traceability, ISO22000 certified, zero detection of 426 pesticides, exported to Japan.",
+  "meta.ogtitle": "GreenLand Flora｜In-season diamond pineapples from the foot of Dawushan",
+  "meta.ogdesc": "More than 100 hectares of pineapples in Gaoshu, Pingtung. TGAP traceability, ISO22000, zero detection of 426 pesticides. Fresh fruit, dried fruit and wholesale inquiries welcome.",
+  "nav.brandaria": "GreenLand Flora — back to top",
+  "nav.brand": "GreenLand Flora<small>綠地花漾</small>",
+  "nav.aria": "Main menu",
+  "nav.menuopen": "Open menu",
+  "nav.langaria": "Language",
+  "nav.about": "About",
+  "nav.products": "Products",
+  "nav.quality": "Quality",
+  "nav.news": "News",
+  "nav.media": "Media",
+  "nav.contact": "Contact",
+  "hero.h1": "<span class=\"gold\">In-season</span> diamond pineapples<br>from the foot of Dawushan",
+  "hero.sub": "GreenLand Flora is a production cooperative formed by Gaoshu farmers. Through planned contract farming we look after more than 100 hectares of pineapple fields and turn southern Taiwan's sunshine into fruit that is exported to Japan.",
+  "hero.cta1": "Order / Inquire",
+  "hero.cta2": "About us",
+  "hero.place": "Gaoshu Township, Pingtung・beside Dawushan and the Ailiao River",
+  "hero.alt": "A Greenland cooperative farmer in a green apron holds a diamond pineapple",
+  "hero.cue": "Scroll down",
+  "stats.aria": "Key figures",
+  "stats.1.unit": "+ ha",
+  "stats.1.l": "Planned contract-farming area",
+  "stats.1.d": "Contract farming with local Gaoshu farmers, so prices do not swing with the market — protecting farmers and clients.",
+  "stats.2.unit": "types",
+  "stats.2.l": "Zero pesticide detection",
+  "stats.2.d": "Agricultural products testing report: zero detection of 426 types of pesticides by quantitative analysis.",
+  "stats.3.l": "Traceability",
+  "stats.3.d": "Our pineapples are TGAP traceability-certified, traceable from field to packing.",
+  "stats.4.l": "Food safety management certification",
+  "stats.4.d": "Packaging plant ISO22000:2005 certification.",
+  "story.alt": "A diamond pineapple field in Gaoshu at the foot of Dawushan, with morning light falling on rows of plants",
+  "story.h2": "From a single pineapple<br>to a cooperative",
+  "story.sub": "In Gaoshu, surrounded by Dawushan and the Ailiao River, grows the diamond pineapple — tender and highly aromatic.",
+  "story.est": "Established August 2005・Gaoshu, Pingtung",
+  "story.p1.t": "Planned contract farming",
+  "story.p1.d": "We help farmers understand soil, reasonable fertilization, and pest and disease prevention.",
+  "story.p2.t": "TGAP traceability",
+  "story.p2.d": "Every step from planting to packing is recorded and traceable.",
+  "story.p3.t": "Domestic retail and export",
+  "story.p3.d": "We supply major domestic retailers and export Gaoshu pineapples to Japan, mainland China and other overseas markets.",
+  "story.more": "Read the full story",
+  "about.p1": "Greenland Cooperative is located in Gaoshu Township, Pingtung County, a township known for sunshine in southern Taiwan. It was established in August 2005, and the main products are fresh pineapples and relevant processed products. Surrounded by Dawushan and Ailiao River and with more than 100 hectares of pineapple cultivation area, the rich farmland produces high quality and delicious fruits. Greenland Cooperative promotes Taiwan Good Agricultural Practice (TGAP), actively assists farmers in understanding soil characteristics, and implements management procedures, such as reasonable fertilization and pest and disease prevention. Greenland Cooperative produces high quality agricultural products by implementing the concept of safety and health as well as the cultivation spirit that values farmers' philosophy as well as cultivation and harvest in season.",
+  "about.p2": "It produces diversified agricultural products, and supplies seasonal fruits to domestic and overseas markets. Dry fruits are the recently developed by-products. The Greenland Cooperative also actively contacts vendors in food, bakery and restaurant industries to create higher added value by cooperating with different industries and formulating diversified product strategies.",
+  "proc.aria6": "Six steps of pineapple production",
+  "proc.aria8": "Eight steps of fresh fruit collection and packaging",
+  "ph.field": "Neatly planted pineapple rows beneath the mountains",
+  "ph.closeup": "Close-up of pineapple plants growing under a clear sky",
+  "ph.harvest1": "A farmer harvesting pineapples in the field",
+  "ph.harvest2": "A farmer harvesting in a field below Dawushan",
+  "ph.packing": "Classification and packing at the packaging plant, with pineapples moving along the conveyor",
+  "ph.pallets": "Pineapple cartons stacked on pallets, ready for shipment",
+  "ph.container": "Container shipment: loading the first container exported to Japan in 2017",
+  "proc.sub": "Six steps from field preparation to harvest follow the solar terms; after harvest, eight collection and packaging steps bring the fruit to you.",
+  "proc.h2": "Production process",
+  "proc.t1": "Pineapple production process",
+  "proc.t2": "Fresh fruit collection and packaging process",
+  "proc.c1": "6 steps",
+  "proc.c2": "8 steps",
+  "proc.s6.1": "Harrow and field preparation",
+  "proc.s6.2": "Seedlings and planting",
+  "proc.s6.3": "Reasonable fertilization",
+  "proc.s6.4": "Production period adjustment",
+  "proc.s6.5": "Bagging and sunburn protection",
+  "proc.s6.6": "Harvest in season",
+  "proc.s8.1": "Field sampling",
+  "proc.s8.2": "Harvest and collection",
+  "proc.s8.3": "Delivery to the plant",
+  "proc.s8.4": "Cleaning",
+  "proc.s8.5": "Classification and packaging",
+  "proc.s8.6": "Pallet operation",
+  "proc.s8.7": "Cold storage and pre-cooling",
+  "proc.s8.8": "Container shipment",
+  "prod.h2": "Products",
+  "prod.sub": "Gaoshu diamond pineapple is our flagship, alongside a range of seasonal fruits and dried fruits.",
+  "prod.spec1": "Size / season",
+  "prod.spec2": "Size / price",
+  "todo": "(to be added)",
+  "prod.askf": "Ask about fresh fruit",
+  "prod.askd": "Ask about dried fruit",
+  "prod.1.alt": "Fresh Gaoshu diamond pineapple",
+  "prod.1.h": "Fresh Gaoshu diamond pineapple",
+  "prod.1.p": "Tender, highly aromatic and sweet. Harvested in season, then graded, packed and pre-cooled before shipping — the cooperative's main product for export to Japan.",
+  "prod.2.alt": "Thick-cut dried pineapple, sliced from the whole fruit",
+  "prod.2.h": "Thick-cut dried pineapple",
+  "prod.2.p": "Carefully selected Gaoshu diamond pineapples are sliced whole and baked at low temperature, sealing the original flavor into every slice — firm in texture and naturally sweet.",
+  "prod.3.alt": "Dried red dragon fruit",
+  "prod.3.h": "Dried red dragon fruit",
+  "prod.3.p": "Sweet red dragon fruit, sliced and dried — bright red and rich in anthocyanin, a natural snack for work or study.",
+  "prod.1.t1": "Exported to Japan",
+  "prod.1.t2": "TGAP traceability",
+  "prod.1.t3": "No growth hormone",
+  "prod.2.t1": "Sliced whole",
+  "prod.2.t2": "Low-temperature baking",
+  "prod.2.t3": "No artificial chemical fragrances",
+  "prod.3.t1": "Natural anthocyanin",
+  "prod.3.t2": "Dried fruit range",
+  "prod.fresh.h": "Fresh Fruits",
+  "prod.dried.h": "Dried Fruits",
+  "prod.fresh.p": "It produces diversified agricultural products, and supplies seasonal fruits to domestic and overseas markets.",
+  "prod.dried.p": "Dry fruits are the recently developed by-products. The Greenland Cooperative also actively contacts vendors in food, bakery and restaurant industries to create higher added value by cooperating with different industries and formulating diversified product strategies.",
+  "prod.sig": "Signature products",
+  "prod.ban1": "Sliced diamond pineapple and pineapple pieces on a white table",
+  "prod.ban2": "Pineapple slices lined up on a conveyor in the dried-fruit workshop while a worker handles them",
+  "fresh.1.alt": "Diamond pineapple",
+  "fresh.1.n": "Diamond pineapple",
+  "fresh.1.d": "Tender, highly aromatic, sweet, good texture and flavor.",
+  "fresh.2.alt": "Unmodified local pineapple",
+  "fresh.2.n": "Unmodified local pineapple",
+  "fresh.2.d": "Sour taste, coarse fiber, suitable for healthy food.",
+  "fresh.3.alt": "Red dragon fruit",
+  "fresh.3.n": "Red dragon fruit",
+  "fresh.3.d": "Bright red pulp and peel, sweet and aromatic, excellent taste, rich water-soluble fiber, good for intestines and stomach.",
+  "fresh.4.alt": "Pomelo",
+  "fresh.4.n": "Pomelo",
+  "fresh.4.d": "Yellowish green peel, sweet fruit, soft and juicy, with a variety of health benefits, a popular autumn fruit.",
+  "fresh.5.alt": "Red pomelo",
+  "fresh.5.n": "Red pomelo",
+  "fresh.5.d": "Pear-shaped fruit, bright red pulp, tender, slightly sour with sweet aftertaste, rich in antioxidants.",
+  "fresh.6.alt": "Grapefruit",
+  "fresh.6.n": "Grapefruit",
+  "fresh.6.d": "Thin peel and juicy, sour with sweet aftertaste, high fiber and low calorie, rich in vitamin C, good for skincare.",
+  "fresh.7.alt": "Lemon",
+  "fresh.7.n": "Lemon",
+  "fresh.7.d": "Green peel, refreshing, rich in vitamin C, wonderful taste in cold water.",
+  "fresh.8.alt": "Indian jujube",
+  "fresh.8.n": "Indian jujube",
+  "fresh.8.d": "Green and smooth peel, sweet, crispy and white pulp, rich in potassium, maintaining acid-base balance in the body, the best after-meal fruit.",
+  "dried.1.alt": "Greenland Flora",
+  "dried.1.n": "Greenland Flora",
+  "dried.1.d": "Carefully selected Gaoshu diamond pineapples are sliced in whole to preserve the original flavor of pineapple. Each slice is full of fresh and healthy energy.",
+  "dried.2.alt": "Dried diamond pineapple",
+  "dried.2.n": "Dried diamond pineapple",
+  "dried.2.d": "Rich aroma, solid, natural sweet, suitable for leisure afternoon.",
+  "dried.3.alt": "Dried mango",
+  "dried.3.n": "Dried mango",
+  "dried.3.d": "Low temperature baking brings the sour and sweet flavor of mango, chewy and tasty!",
+  "dried.4.alt": "Dried apple",
+  "dried.4.n": "Dried apple",
+  "dried.4.d": "The original sour, sweet, and fragrant flavor of an apple is well preserved. Each bite is a natural enjoyment!",
+  "dried.5.alt": "Dried lemon",
+  "dried.5.n": "Dried lemon",
+  "dried.5.d": "Natural dried lemon that is slightly sour yet fresh and tasty. The sour and sweet aroma is alluring.",
+  "dried.6.alt": "Dried red dragon fruit",
+  "dried.6.n": "Dried red dragon fruit",
+  "dried.6.d": "Fresh and sweet dried dragon fruit is rich in anthocyanin. Each slice is full of the essence of nutrients.",
+  "qual.h2": "Careful quality control shown in details",
+  "qual.sub": "From soil and irrigation water to the packaging plant, tests and certifications let you enjoy every pineapple with confidence.",
+  "qual.lead": "Through careful selection and quality control, Greenland makes sure that the cooperative farmers understand cultivation knowledge, such as soil nutrient, fertilizer use and pest management, and test irrigation water and soil heavy metals. Greenland is TGAP and ISO22000:2005 certified and provides the best cultivation environment for growing agricultural products with zero detection of pesticides.",
+  "qual.c1.u": "zero detected",
+  "qual.c1.h": "Zero detection of 426 pesticides",
+  "qual.c1.p": "Agricultural products testing report: zero detection of 426 types of pesticides by quantitative analysis.",
+  "qual.c1.doc": "Test report image",
+  "qual.c2.h": "TGAP traceability",
+  "qual.c2.p": "Planting, fertilizing and harvesting are recorded, and our pineapples hold traceability certification.",
+  "qual.c2.doc": "Traceability certificate image",
+  "qual.c3.h": "ISO22000:2005 packaging plant",
+  "qual.c3.p": "The packaging plant is certified under the ISO22000:2005 food safety management system.",
+  "qual.c3.doc": "ISO22000 certificate image",
+  "qual.note": "Greenland's pineapple is cultivated in season, and no growth hormone is added during the cultivation process. Moreover, no artificial chemical fragrances are added during the processing of the by-products.",
+  "assure.h": "Quality assurance",
+  "assure.lead": "Safety, health, happiness and responsibility are the Greenland's commitment for producing high quality fresh fruits. Greenland production is assured and trustworthy.",
+  "badge.1": "Packaging plant ISO22000:2005 certification",
+  "badge.2": "Agricultural products testing report – zero detection of 426 types of pesticides by quantitative analysis",
+  "badge.3": "Soil for agricultural products – heavy metals report",
+  "badge.4": "Irrigation water for agricultural products – heavy metals report",
+  "badge.5": "Pineapple traceability certification",
+  "phil.alt": "A Greenland farmer holding freshly harvested diamond pineapples in the field",
+  "phil.h2": "Our business philosophy",
+  "phil.motto": "<span class=\"nw\">Cultivation and</span> <span class=\"nw\"><em>harvest in season</em></span>",
+  "phil.spirit": "Our cultivation spirit: values farmers' philosophy, cultivation and harvest in season",
+  "phil.sub": "Following the land and solar terms, Greenland cultivates and harvests pineapple in season. Greenland also changes the thinking of the farmers who have been cultivating pineapples, and promotes contract farming, which protects the clients and farmers' rights from the fluctuation of market price. Growth hormone-free, safe, healthy, happy and responsible production is Greenland's insist so that Greenland can provide high quality agricultural products that are cultivated and harvested in season.",
+  "pledge.1": "Safety",
+  "pledge.2": "Health",
+  "pledge.3": "Happiness",
+  "pledge.4": "Responsibility",
+  "phil.v1.h": "Planned contract farming",
+  "phil.v1.p": "Contract farming protects farmers' and clients' rights from fluctuations in market price.",
+  "phil.v2.h": "Safe and healthy",
+  "phil.v2.p": "No growth hormone is used, and no artificial chemical fragrances are added to processed by-products.",
+  "phil.v3.h": "Growing with the community",
+  "phil.v3.p": "We help farmers understand soil, fertilization and pest management, and create higher added value through cooperation across industries.",
+  "news.h2": "News",
+  "news.sub": "Export milestones, awards and media coverage of the cooperative.",
+  "news.oda.date": "2023 (date to be verified)",
+  "news.oda.alt": "Reporter Nana Oda introducing Taiwanese pineapple in a TV report",
+  "news.oda.h": "Approaching the secret of Taiwanese pineapple!",
+  "news.oda.p": "Production area reporter Nana Oda will deliver local information!",
+  "news.canada.date": "2021/3/24",
+  "news.canada.alt": "The Canada air-export press conference, with people holding pineapples and wax apples",
+  "news.canada.h": "Pingtung pineapples and wax apples fly to Canada by air freight",
+  "news.canada.p": "On March 24, 2021, the Pingtung County Government held the \"2021 Pingtung Pineapple and Wax Apple Air Export to Canada\" press conference at the Greenland Cooperative in Gaoshu. 500 boxes of pineapples and 120 kg of wax apples were flown to Canadian supermarkets to expand export channels for Pingtung fruit.",
+  "news.export.date": "2018 (date to be verified)",
+  "news.export.alt": "Pineapples piled up in the packing house awaiting export",
+  "news.export.h": "Pingtung pineapple exports begin",
+  "news.export.p": "Pingtung pineapple exports begin — Middle East trial sales planned this year",
+  "news.japan.date": "2017/2/15",
+  "news.japan.alt": "The truck and packaging plant loading the first container to Japan",
+  "news.japan.x1": "Close-up of pineapple cartons for Japan",
+  "news.japan.h": "Pingtung County Greenland Farmers' Co-op, the Lead of Export to Japan",
+  "news.japan.p": "The first place of export to Japan",
+  "news.china.date": "2017/2/9",
+  "news.china.alt": "The truck and packaging plant loading the first container to mainland China",
+  "news.china.x1": "Export pineapple cartons stacked on a pallet",
+  "news.china.h": "Pingtung County Greenland Farmers' Co-op, the Lead of Export to China",
+  "news.china.p": "The first place of export to China",
+  "news.carrefour.date": "2016",
+  "news.carrefour.alt": "The 2016 Carrefour Selected Partner trophy awarded to Greenland",
+  "news.carrefour.h": "2016 Carrefour Selected Partner - Trophy",
+  "news.carrefour.p": "Greenland was awarded 2016 Carrefour Selected Partner Award.",
+  "news.kaohsiung.date": "2016/11/10–12",
+  "news.kaohsiung.alt": "A Greenland representative holding a pineapple at the fruit and vegetable show",
+  "news.kaohsiung.h": "Taiwan International Fruit and Vegetable Show",
+  "news.kaohsiung.p": "Interview with Greenland Cooperative in Pingtung-Trusted Supplier of Jason's Fruits",
+  "news.oisix2015.date": "2015/3/14",
+  "news.oisix2015.alt": "The OISIX third prize medal engraved with a pineapple",
+  "news.oisix15.x1": "The OISIX third prize certificate",
+  "news.oisix15.x2": "The OISIX third prize medal",
+  "news.oisix2015.h": "OISIX Third Prize",
+  "news.oisix2015.p": "Pingtung County Greenland Farmers' Co-op won the OISIX Third Prize",
+  "news.oisix2014.date": "2014/3/4",
+  "news.oisix2014.alt": "The OISIX Kichijoji Branch customer-favourite farmer certificate",
+  "news.oisix2014.h": "The Farmer Loved by Customers in the OISIX Kichijoji Branch",
+  "news.oisix2014.p": "Pingtung County Greenland Farmers' Co-op was awarded the Farmer Loved by Customers in the OISIX Kichijoji Branch",
+  "news.tokyo.date": "2014/3/4–7",
+  "news.tokyo.h": "Exhibited at the Tokyo food show 2014",
+  "news.tokyo.p": "The Greenland Cooperative took part in the 2014 Tokyo food show. Thank you to everyone who praised us at the show — we will keep working hard!",
+  "news.link": "Read / watch",
+  "media.h2": "Media",
+  "media.sub": "TV news and video interviews on the story of Gaoshu pineapples and the Greenland cooperative.",
+  "media.oda.alt": "Video thumbnail: Approaching the secret of Taiwanese pineapple! Production area reporter Nana Oda will deliver local information!",
+  "media.oda.aria": "Approaching the secret of Taiwanese pineapple! Production area reporter Nana Oda will deliver local information! (opens in a new tab)",
+  "media.oda.h": "Approaching the secret of Taiwanese pineapple! Production area reporter Nana Oda will deliver local information!",
+  "media.bilingual.alt": "Video thumbnail: Greenland Cooperative — bilingual introduction",
+  "media.bilingual.aria": "Greenland Cooperative — bilingual introduction (opens in a new tab)",
+  "media.bilingual.h": "Greenland Cooperative — bilingual introduction",
+  "media.carrefour.alt": "Video thumbnail: Carrefour Selected Fresh Produce — Chih-Wei Kuo's diamond pineapple",
+  "media.carrefour.aria": "Carrefour Selected Fresh Produce — Chih-Wei Kuo's diamond pineapple (opens in a new tab)",
+  "media.carrefour.h": "Carrefour Selected Fresh Produce — Chih-Wei Kuo's diamond pineapple",
+  "media.udn.src": "United Daily News (UDN)",
+  "media.udn.alt": "Video thumbnail: Pingtung pineapple exports begin — Middle East trial sales planned this year",
+  "media.udn.aria": "Pingtung pineapple exports begin — Middle East trial sales planned this year (opens in a new tab)",
+  "media.udn.h": "Pingtung pineapple exports begin — Middle East trial sales planned this year",
+  "media.era.src": "Era News",
+  "media.era.alt": "Video thumbnail: The turnaround of small-farm pineapple growers — 40 million in annual sales to China and Japan",
+  "media.era.aria": "The turnaround of small-farm pineapple growers — 40 million in annual sales to China and Japan (opens in a new tab)",
+  "media.era.h": "The turnaround of small-farm pineapple growers — 40 million in annual sales to China and Japan",
+  "media.pt1.src": "PT News",
+  "media.pt1.alt": "Video thumbnail: Gaoshu Initiates Pineapple Export Early Because of Warm Winter Effect",
+  "media.pt1.aria": "Gaoshu Initiates Pineapple Export Early Because of Warm Winter Effect (opens in a new tab)",
+  "media.pt1.h": "Gaoshu Initiates Pineapple Export Early Because of Warm Winter Effect",
+  "media.hakka1.src": "Hakka TV",
+  "media.hakka1.alt": "Video thumbnail: Gilt Pineapple and Taiwan's Grand Occasion of Pineapple Export",
+  "media.hakka1.aria": "Gilt Pineapple and Taiwan's Grand Occasion of Pineapple Export (opens in a new tab)",
+  "media.hakka1.h": "Gilt Pineapple and Taiwan's Grand Occasion of Pineapple Export",
+  "media.hakka2.src": "Hakka TV",
+  "media.hakka2.alt": "Video thumbnail: Chih-Wei Kuo, the Person Cultivates Happiness",
+  "media.hakka2.aria": "Chih-Wei Kuo, the Person Cultivates Happiness (opens in a new tab)",
+  "media.hakka2.h": "Chih-Wei Kuo, the Person Cultivates Happiness",
+  "media.county.src": "Pingtung County Government",
+  "media.county.alt": "Video thumbnail: Selling Pineapples from Suitcases to Export",
+  "media.county.aria": "Selling Pineapples from Suitcases to Export (opens in a new tab)",
+  "media.county.h": "Selling Pineapples from Suitcases to Export",
+  "media.pts.src": "Public Television Service",
+  "media.pts.alt": "Video thumbnail: Special Farming Team of Youths Aims for Number One Pineapple Export",
+  "media.pts.aria": "Special Farming Team of Youths Aims for Number One Pineapple Export (opens in a new tab)",
+  "media.pts.h": "Special Farming Team of Youths Aims for Number One Pineapple Export",
+  "media.ebc.src": "EBC FNC",
+  "media.ebc.alt": "Video thumbnail: The Taste of Taiwan's Pineapple",
+  "media.ebc.aria": "The Taste of Taiwan's Pineapple (opens in a new tab)",
+  "media.ebc.h": "The Taste of Taiwan's Pineapple",
+  "media.s1001.src": "Taiwan 1001 Stories",
+  "media.s1001.alt": "Video thumbnail: Prince of Pineapples and Unity — the Story of How Small Farmers become A Big Farmer",
+  "media.s1001.aria": "Prince of Pineapples and Unity — the Story of How Small Farmers become A Big Farmer (opens in a new tab)",
+  "media.s1001.h": "Prince of Pineapples and Unity — the Story of How Small Farmers become A Big Farmer",
+  "media.pt2.src": "PT News",
+  "media.pt2.alt": "Video thumbnail: Gaoshu Farmers Develops Dry Pineapple to Extend the Pineapple Market",
+  "media.pt2.aria": "Gaoshu Farmers Develops Dry Pineapple to Extend the Pineapple Market (opens in a new tab)",
+  "media.pt2.h": "Gaoshu Farmers Develops Dry Pineapple to Extend the Pineapple Market",
+  "media.ftv.src": "FTV News",
+  "media.ftv.alt": "Video thumbnail: Annual Sales of 850 Tons Gaoshu Pineapple to China and Japan",
+  "media.ftv.aria": "Annual Sales of 850 Tons Gaoshu Pineapple to China and Japan (opens in a new tab)",
+  "media.ftv.h": "Annual Sales of 850 Tons Gaoshu Pineapple to China and Japan",
+  "contact.h2": "Contact us",
+  "contact.sub": "For fresh fruit, dried fruit or wholesale cooperation, call or email us any time.",
+  "contact.tel": "+886-8-7959272",
+  "contact.tel.s": "Tap to call",
+  "contact.tel.g": "Call →",
+  "contact.fax": "+886-8-7959273",
+  "contact.mail.s": "Tap to write an email",
+  "contact.mail.g": "Email →",
+  "contact.addr": "No.100-5, Shi 1st Rd., Gaoshu Township, Pingtung County 906, Taiwan (R.O.C.)",
+  "contact.addr.s": "Open in Google Maps",
+  "contact.addr.g": "Map ↗",
+  "contact.hours": "Business hours (to be added)",
+  "inq.h": "Want to order or partner with us?",
+  "inq.p": "Tell us what you need and in what quantity, and we will reply as soon as we can.",
+  "inq.w1.b": "Domestic consumers",
+  "inq.w1.s": "Fresh and dried fruit orders",
+  "inq.w2.b": "Corporate buyers",
+  "inq.w2.s": "Bulk orders and retail partnerships",
+  "inq.w3.b": "Export channels",
+  "inq.w3.s": "Inquiries from overseas buyers such as Japan",
+  "inq.call": "Call us now",
+  "inq.line": "LINE official account (coming soon)",
+  "inq.fb": "Facebook page (coming soon)",
+  "form.h": "Contact form",
+  "form.note": "Pressing send opens your email app with a message addressed to service@greenlandflora.com.tw. This site does not store what you enter.",
+  "form.send": "Send by email",
+  "form.subject": "Subject",
+  "form.name": "Name",
+  "form.mail": "E-mail",
+  "form.tel": "Tel",
+  "form.msg": "Message",
+  "close.h": "<span class=\"nw\">Enjoy a pineapple harvested</span> <span class=\"nw\">in season at Dawushan</span>",
+  "close.p": "Orders, wholesale and export partnerships are all welcome.",
+  "close.call": "Call +886-8-7959272",
+  "close.cta": "Contact us",
+  "close.aria": "Order and inquiry",
+  "foot.logo": "GreenLand Flora logo",
+  "foot.h": "GreenLand Flora｜綠地花漾",
+  "foot.coop": "Pingtung County Greenland Farmers' Cooperative",
+  "foot.motto": "Cultivation and harvest in season",
+  "foot.contact": "Contact",
+  "foot.addr": "No.100-5, Shi 1st Rd., Gaoshu Township, Pingtung County 906, Taiwan (R.O.C.)",
+  "foot.tel": "+886-8-7959272",
+  "foot.fax": "FAX: +886-8-7959273",
+  "foot.nav": "Site map",
+  "foot.proc": "Production process",
+  "foot.phil": "Philosophy",
+  "foot.c1": "© GreenLand Flora｜Brand website v1.4",
+  "foot.c2": "A classroom demonstration by the Smart Green Agriculture class at Pingbei Senior High School (unofficial site) | Images: official GreenLand Flora site greenlandflora.com.tw"
+ }
+}
+  </script>
   <script>
+    /* =========================================================
+       語言切換：中文直接寫在 HTML（也是搜尋引擎與無 JS 時看到的版本），
+       日文／英文放在上方 #i18n-data 的 JSON。
+       維護方式：改文字時，在 HTML 裡找 data-i18n="鍵名"，
+       再到 JSON 的 "ja"、"en" 找同一個鍵名一起修改。
+       ========================================================= */
+    const I18N = JSON.parse(document.getElementById('i18n-data').textContent);
+    const HTML_LANG = { zh: 'zh-Hant-TW', ja: 'ja', en: 'en' };
+    const RT = {   // 程式執行時才會用到的文字
+      zh: { menuOpen: '開啟選單', menuClose: '關閉選單', soon: '，敬請期待', line: 'LINE 官方帳號連結待補', fb: 'Facebook 粉絲專頁連結待補',
+            subject: '主旨', name: '姓名', mail: 'E-mail', tel: '電話', msg: '留言', hello: '（來自綠地花漾品牌網站的聯絡表單）' },
+      ja: { menuOpen: 'メニューを開く', menuClose: 'メニューを閉じる', soon: 'は準備中です。公開までしばらくお待ちください', line: 'LINE公式アカウントのリンク', fb: 'Facebookページのリンク',
+            subject: '件名', name: 'お名前', mail: 'メールアドレス', tel: '電話番号', msg: 'メッセージ', hello: '（綠地花漾ブランドサイトのお問い合わせフォームより）' },
+      en: { menuOpen: 'Open menu', menuClose: 'Close menu', soon: ' — coming soon', line: 'The LINE official account link', fb: 'The Facebook page link',
+            subject: 'Subject', name: 'Name', mail: 'E-mail', tel: 'Tel', msg: 'Message', hello: '(Sent from the contact form on the GreenLand Flora website)' },
+    };
+    const ZH = { text: {}, attr: [] };
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in ZH.text)) ZH.text[el.dataset.i18n] = el.innerHTML; });
+    document.querySelectorAll('*').forEach(el => {
+      [...el.attributes].filter(a => a.name.startsWith('data-i18n-')).forEach(a => {
+        const attr = a.name.slice('data-i18n-'.length);
+        ZH.attr.push([el, attr, a.value, el.getAttribute(attr)]);
+      });
+    });
+    ZH.text['_'] = '';
+    const pickLang = v => {
+      v = String(v || '').toLowerCase();
+      if (v === 'ja' || v === 'jp' || v.startsWith('ja-')) return 'ja';
+      if (v === 'en' || v.startsWith('en-')) return 'en';
+      if (v === 'zh' || v === 'tw' || v.startsWith('zh-')) return 'zh';
+      return null;
+    };
+    let lang = 'zh';
+    const tr = (key, l) => (l === 'zh' ? ZH.text[key] : (I18N[l] && I18N[l][key])) ?? ZH.text[key];
+    const setLang = (l, save) => {
+      lang = l;
+      document.documentElement.lang = HTML_LANG[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = tr(el.dataset.i18n, l); });
+      ZH.attr.forEach(([el, attr, key, zhVal]) => {
+        const v = l === 'zh' ? zhVal : (I18N[l] && I18N[l][key]);
+        el.setAttribute(attr, v ?? zhVal);
+      });
+      document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      menuBtn.setAttribute('aria-label', RT[l][navLinks.classList.contains('open') ? 'menuClose' : 'menuOpen']);
+      if (save) {
+        try { localStorage.setItem('gl-lang', l); } catch (e) {}
+        const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+      }
+    };
+
     const nav = document.getElementById('nav');
     const menuBtn = document.querySelector('.menu-btn');
     const navLinks = document.getElementById('navLinks');
@@ -756,26 +2064,45 @@
       navLinks.classList.toggle('open', open);
       nav.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+      menuBtn.setAttribute('aria-label', RT[lang][open ? 'menuClose' : 'menuOpen']);
     };
     menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    // 3) 待補的按鈕：不跳頁，改顯示提示訊息（讓每個按鈕都有回饋）
+    // 3) 語言按鈕（優先順序：網址 ?lang= ＞ 上次的選擇 ＞ 中文）
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang, true); }));
+    let initial = pickLang(new URLSearchParams(location.search).get('lang'));
+    let fromUrl = !!initial;
+    if (!initial) { try { initial = pickLang(localStorage.getItem('gl-lang')); } catch (e) {} }
+    if (initial && initial !== 'zh') setLang(initial, fromUrl);
+    else if (initial === 'zh' && fromUrl) { try { localStorage.setItem('gl-lang', 'zh'); } catch (e) {} }
+
+    // 4) 待補的按鈕：不跳頁，改顯示提示訊息（讓每個按鈕都有回饋）
     const toast = document.querySelector('.toast');
     let toastTimer;
     document.querySelectorAll('[data-pending]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
-      toast.textContent = a.dataset.pending + '，敬請期待';
+      toast.textContent = RT[lang][a.dataset.pending] + RT[lang].soon;
       toast.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }));
 
-    // 4) 主視覺照片緩慢縮回原尺寸
+    // 5) 聯絡表單：不經過後端，按下送出會用 mailto: 開啟使用者的郵件程式
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const v = id => form.querySelector('#' + id).value.trim();
+      const L = RT[lang];
+      const body = [`${L.name}: ${v('f-name')}`, `${L.mail}: ${v('f-mail')}`, v('f-tel') ? `${L.tel}: ${v('f-tel')}` : '', '', v('f-msg'), '', L.hello].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+      location.href = 'mailto:service@greenlandflora.com.tw?subject=' + encodeURIComponent(v('f-subject')) + '&body=' + encodeURIComponent(body);
+    });
+
+    // 6) 主視覺照片緩慢縮回原尺寸
     window.addEventListener('load', () => document.documentElement.classList.add('loaded'));
 
-    // 5) 捲動進場動畫
+    // 7) 捲動進場動畫
     const items = document.querySelectorAll('.reveal, .reveal-img, .steps');
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const io = new IntersectionObserver(entries => entries.forEach(en => {
